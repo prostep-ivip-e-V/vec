@@ -542,7 +542,7 @@ The XML representation for the multi-fuse of the example file looks as follows:
 In the KBL, colours and materials are plain strings. In the VEC, a {{<vec-class Color>}} and a {{<vec-class Material>}} consist of a key and the reference system that defines the meaning of the key (e.g. `RAL` for colours). The reference system is not contained in the KBL and must be known from the context of the KBL dialect (e.g. a company specific colour code).
 
 {{% callout note %}}
-The reference implementation uses the placeholder `ACME Inc.` as reference system. It also attaches the KBL `Processing_information` of a part as {{<vec-class CustomProperty>}} to the {{<vec-class PartVersion>}}. Since a {{<vec-class PartVersion>}} should contain only PDM information, the {{<vec-class GeneralTechnicalPartSpecification>}} is the better place for them (see [Custom Properties and Instructions]({{<relref "#custom-properties-and-instructions">}})).
+The reference implementation uses the placeholder `ACME Inc.` as reference system. It also attaches the KBL `Processing_information` of a part as {{<vec-class CustomProperty>}} to the {{<vec-class PartVersion>}}, regardless of its meaning (see [Custom Properties and Instructions]({{<relref "#custom-properties-and-instructions">}})).
 {{% /callout %}}
 
 ### Connector Housings
@@ -2226,7 +2226,12 @@ The KBL uses a generic mechanism for additional information: {{<kbl-class Proces
 | `file` | {{<vec-class FileBasedInstruction>}} |
 | `external reference` | {{<vec-class DocumentBasedInstruction>}}, referencing the {{<vec-class DocumentVersion>}} of the KBL {{<kbl-class External_reference>}} |
 
-Instructions are attached to the corresponding VEC element: processing instructions of a part to the `ProcessingInstruction` of the {{<vec-class PartVersion>}} (or, as custom properties, to its {{<vec-class GeneralTechnicalPartSpecification>}}), installation instructions to the `InstallationInstruction` of the {{<vec-class PartOccurrence>}}. Elements that are not an item version or an occurrence (e.g. the {{<vec-class TopologyNode>}} and {{<vec-class TopologySegment>}}) only offer a textual `ProcessingInstruction` (a localized string) or custom properties; for instructions of type and value, a custom property preserves more of the structure. A custom property should use the value type that matches its content (see [Custom Properties]({{<relref "../../key-concepts/custom-properties">}})).
+Where the VEC representation is attached depends on the KBL element and on the meaning of the instruction:
+
+- An instruction (`text`, `file`, `external reference`) of a part becomes a `ProcessingInstruction` of its {{<vec-class PartVersion>}}, an instruction of an occurrence an `InstallationInstruction` of the {{<vec-class PartOccurrence>}}. A VEC {{<vec-class Instruction>}} has no counterpart for the `Instruction_type`.
+- The {{<vec-class TopologyNode>}} and the {{<vec-class TopologySegment>}} offer only a textual `ProcessingInstruction` (a localized string). The type and the value of an instruction can only be preserved separately in a custom property.
+- A custom property can be attached to any {{<vec-class ExtendableElement>}}. The right element depends on what the property describes: for a part, for example, the {{<vec-class PartVersion>}} for PDM or organisational information, or a specification of the part master data for a technical property. The KBL does not provide this information, and the instruction types are dialect specific, so the decision requires knowledge of the dialect. The custom property should use the value type that matches its content (see [Custom Properties]({{<relref "../../key-concepts/custom-properties">}})).
+- Some instructions carry information for which the VEC has a dedicated attribute, e.g. the fuse type of a multi-fuse in VOBES (see [Multi-Fuses as Assembly Parts]({{<relref "#multi-fuses-as-assembly-parts">}})). With knowledge of the dialect, such information should be mapped to that attribute instead of a custom property.
 
 ```xml
 <!-- KBL -->

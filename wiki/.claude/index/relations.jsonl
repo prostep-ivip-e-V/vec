@@ -2090,6 +2090,10 @@
 {"from": "/specifications/vec/guidelines/product-definition/harness/", "from_kind": "guideline", "to": "AbstractLocalizedString", "to_kind": "class", "source": "inline-shortcode"}
 {"from": "SimpleValueProperty", "from_kind": "class", "to": "/specifications/vec/guidelines/product-definition/harness/", "to_kind": "guideline", "source": "inline-shortcode"}
 {"from": "/specifications/vec/guidelines/product-definition/harness/", "from_kind": "guideline", "to": "SimpleValueProperty", "to_kind": "class", "source": "inline-shortcode"}
+{"from": "Instruction", "from_kind": "class", "to": "/specifications/vec/guidelines/product-definition/harness/", "to_kind": "guideline", "source": "inline-shortcode"}
+{"from": "/specifications/vec/guidelines/product-definition/harness/", "from_kind": "guideline", "to": "Instruction", "to_kind": "class", "source": "inline-shortcode"}
+{"from": "ExtendableElement", "from_kind": "class", "to": "/specifications/vec/guidelines/product-definition/harness/", "to_kind": "guideline", "source": "inline-shortcode"}
+{"from": "/specifications/vec/guidelines/product-definition/harness/", "from_kind": "guideline", "to": "ExtendableElement", "to_kind": "class", "source": "inline-shortcode"}
 {"from": "CompositeUnit", "from_kind": "class", "to": "/specifications/vec/guidelines/product-definition/harness/", "to_kind": "guideline", "source": "inline-shortcode"}
 {"from": "/specifications/vec/guidelines/product-definition/harness/", "from_kind": "guideline", "to": "CompositeUnit", "to_kind": "class", "source": "inline-shortcode"}
 {"from": "Dimension", "from_kind": "class", "to": "/specifications/vec/guidelines/product-definition/harness/", "to_kind": "guideline", "source": "inline-shortcode"}
