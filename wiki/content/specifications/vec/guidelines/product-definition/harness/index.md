@@ -1956,7 +1956,7 @@ The geometry of the harness is defined in a building block, which is positioned 
 The reference implementation does not decide between 2D and 3D by the number of coordinates, but by a heuristic based on the segments: a geometry is treated as 3D if the segments have a `Form` and all of them have a centre curve.
 {{% /callout %}}
 
-**Centre curves.** The `Center_curve` of a KBL {{<kbl-class Segment>}} is a {{<kbl-class B_spline_curve>}} defined by its degree and control points. In 3D, it becomes a {{<vec-class NURBSCurve>}} of the {{<vec-class GeometrySegment3D>}} with the same degree and control points (all with `Weight=1.0`). The KBL restricts the curves to uniform B-splines, whose knot vector is implicit ("the knot spacing is 1.0, starting at -d, where d is the degree"). The VEC requires the knots explicitly: a uniform knot vector with `number of control points + degree + 1` values. The offset of the knot values is irrelevant for the shape of the curve. Note that the curve of a uniform (unclamped) B-spline does not start and end at its first and last control point. The `Start_vector` and `End_vector` of the KBL segment become the `StartVector` and `EndVector` of the geometry segment.
+**Centre curves.** The `Center_curve` of a KBL {{<kbl-class Segment>}} is a {{<kbl-class B_spline_curve>}} defined by its degree and control points. In 3D, it becomes a {{<vec-class NURBSCurve>}} of the {{<vec-class GeometrySegment3D>}} with the same degree and control points (all with `Weight=1.0`). The VEC requires the knot vector explicitly (`number of control points + degree + 1` values), whereas the KBL defines only the degree and the control points. The KBL documentation restricts the curves to uniform B-splines with an implicit knot vector ("the knot spacing is 1.0, starting at -d, where d is the degree"), i.e. to unclamped curves, which do not start and end at their first and last control point. The offset of the knot values is irrelevant for the shape of the curve. The `Start_vector` and `End_vector` of the KBL segment become the `StartVector` and `EndVector` of the geometry segment.
 
 ```xml
       <GeometrySegment id="GeometrySegment3D_Segment_1">
@@ -1982,6 +1982,12 @@ The reference implementation does not decide between 2D and 3D by the number of 
           </ControlPoint>
           ...
 ```
+
+{{% callout warning %}}
+**Dialect specific:** The interpretation of the KBL documentation is not the only one in use. Some KBL dialects use unclamped B-splines, others clamped ones (whose curve starts and ends at the first and last control point), and there are completely different interpretations as well. The same control points therefore describe different curves, depending on the dialect. Whoever maps a KBL file to the VEC must verify which interpretation the specific dialect uses and define the knot vector accordingly, so that the VEC curve has the shape the KBL file was created with.
+
+The reference implementation creates uniform knot vectors. They are unclamped by default (as in the example above); the clamping is a parameter of the conversion.
+{{% /callout %}}
 
 In 2D, the shape of a segment is described by the path segments of the {{<vec-class GeometrySegment2D>}}.
 
@@ -2018,7 +2024,9 @@ In 2D, the shape of a segment is described by the path segments of the {{<vec-cl
 ```
 
 {{% callout warning %}}
-**To be clarified:** The reference implementation interprets `U` and `V` as the directions of the local x and y axes and uses them as the first and second column of the matrix; the third column is the cross product `U × V`. The KBL documentation, however, describes `U` as "the rotation by means of the y-axis" and `V` as "the rotation by means of the z-axis". The interpretation of the KBL transformation needs to be clarified before the mapping of the matrix can be defined in this guideline. In addition, the reference implementation uses the transposed matrix for 2D.
+**Dialect specific:** The KBL documentation describes `U` as "the rotation by means of the y-axis" and `V` as "the rotation by means of the z-axis". Implementations in use, however, interpret `U` and `V` as the directions of the local x and y axes, and so does the reference implementation: `U` and `V` become the first and second column of the matrix, and the third column is the cross product `U × V`. Whoever maps a KBL file to the VEC must verify which interpretation the specific dialect uses and define the matrix accordingly.
+
+The reference implementation uses the interpretation described above, and the transposed matrix for 2D.
 {{% /callout %}}
 
 ### Placement
