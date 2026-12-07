@@ -10,7 +10,7 @@ categories: []
 date: 2018-11-29
 lastmod: 2019-12-02T12:46:37+01:00
 draft: false
-review: false
+review: true
 
 history:
   - date: 2025-06-13T00:00:00Z
@@ -19,6 +19,9 @@ history:
   - date: 2026-09-22T00:00:00Z
     description: "Added delimitation of gripping features and reference surfaces."
     ghIssue: "1163"
+  - date: 2026-12-07T00:00:00Z
+    description: "Added modular connector systems of slots and inserts."
+    ghIssue: "1244"
 
 
 classes:
@@ -27,6 +30,7 @@ classes:
   - Cavity
   - AbstractSlot
   - ModularSlot
+  - ModularConnectorSystem
   - Mapping
   - SlotMapping
   - CavityMapping
@@ -70,6 +74,32 @@ The next paragraphs apply to VEC 2.2 and later.
 In addition to that, the {{<vec-class ModularSlot >}} can define a {{<vec-class CavityLayout >}} for each valid assembly variant to define an indidivdual {{<vec-class Cavity >}} numbering for inserts when used in this {{<vec-class ModularSlot >}}. On the left hand side, a {{<vec-class MappingSpecification >}} is used to create link between the insert `4713` and the {{<vec-class CavityLayout >}} `2` (the mapping of `4712` is omitted in the diagram). 
 
 The {{<vec-class CavityLayout >}} and the virtual {{<vec-class Cavity >}}s in it could be also used to create a {{<vec-class Mapping >}} with a mating connector (not shown in the diagram).
+
+### Modular Connector Systems
+{{< gh-review "1244" >}}
+
+{{% callout note %}}
+This section applies to VEC 2.3 and later. The class `ModularConnectorSystem` and the attributes
+{{<vec-class ModularSlot >}}._system_ and {{<vec-class ConnectorHousingSpecification >}}._modularConnectorSystem_
+were introduced with version 2.3.
+{{% /callout %}}
+
+A modular connector system is a set of connector housings with modular slots (frames) and inserts that are designed to fit into each other, for example the product family of a supplier. It is described by a `ModularConnectorSystem`: a `key` that identifies the system in a `referenceSystem` (e.g. the supplier or a classification of an OEM). This makes it possible to identify inserts and the system they belong to, for example to check design rules that limit the number of different modular connector systems in a wiring harness.
+
+The system is specified on both sides:
+
+- `ModularSlot.system` specifies the system of a {{<vec-class ModularSlot >}}. Inserts of this system fit into the slot. Different modular slots of a connector housing can specify different systems.
+- `ConnectorHousingSpecification.modularConnectorSystem` specifies the system into which the connector housing fits _as an insert_. A connector housing that specifies a `modularConnectorSystem` is an insert of this system. The attribute does _not_ specify the systems of the housing's own modular slots; these are specified per {{<vec-class ModularSlot >}}.
+
+In the example (see [Modular Connector](#figure-modular-connector)), the modular slot `B` of the collector housing `4711` specifies the system `MX-2` (the reference system is not shown in the diagram). The inserts `4712` and `4713` specify the same system as their `modularConnectorSystem`. The collector housing `4711` itself specifies no `modularConnectorSystem`, because it is not an insert.
+
+Both attributes follow the rule for [reference systems]({{<relref "../../key-concepts/physical-properties#reference-systems">}}): multiple entries specify the _same_ system in different reference systems (e.g. in the reference system of the supplier and in the classification of an OEM). The attributes must not be used to specify several different systems.
+
+A modular slot and an insert that specify the same system (the same `key` in the same `referenceSystem`) are geometrically compatible: the insert fits into the modular slot. The inserts that are permitted in a modular slot are still defined by its `allowedInserts` (see above).
+
+{{% callout note %}}
+The VEC does not require that a modular slot and its `allowedInserts` specify the same system. Consistent systems are good engineering practice, but components can fit into each other even if they specify different systems (e.g. if one specifies the proprietary system of a supplier and the other a compatible system of another supplier).
+{{% /callout %}}
 
 ### Instancing 
 {{< figure src="modular-connector-instancing.svg" title="Instanciating Modular Connectors" numbered="true" lightbox="true">}}
