@@ -1,5 +1,8 @@
-{{/* Table of pages with their latest history entry. Input: slice of pages. */}}
-<table>
+{{/* Table of pages with their latest history entry.
+     Input: dict with "pages" (slice of pages) and "pageSize" (rows per table page; 0 = no paging).
+     All rows are rendered; the script in hooks/body-end/ecad.html pages the table client-side. */}}
+{{ $pageSize := .pageSize | default 0 }}
+<table{{ if and (gt $pageSize 0) (gt (len .pages) $pageSize) }} class="specs-paged-table" data-page-size="{{ $pageSize }}"{{ end }}>
   <thead>
     <tr>
       <th>Title</th>
@@ -9,7 +12,7 @@
     </tr>
   </thead>
   <tbody>
-  {{ range . }}
+  {{ range .pages }}
     <tr>
       <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
       <td>
