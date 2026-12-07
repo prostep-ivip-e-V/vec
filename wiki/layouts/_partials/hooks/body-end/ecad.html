@@ -45,5 +45,49 @@
       }
     });
   });
+
+  /* Client-side paging of long tables ("Currently Under Review", "Latest Changes"). */
+  document.querySelectorAll("table.specs-paged-table").forEach(function (table) {
+    var size = parseInt(table.dataset.pageSize, 10);
+    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+    var count = Math.ceil(rows.length / size);
+    if (!size || count < 2) {
+      return;
+    }
+    var nav = document.createElement("nav");
+    nav.className = "specs-pager not-prose";
+    nav.setAttribute("aria-label", "Table pages");
+    table.insertAdjacentElement("afterend", nav);
+
+    function button(label, page, current, title) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      if (title) {
+        b.title = title;
+        b.setAttribute("aria-label", title);
+      }
+      if (page === current) {
+        b.setAttribute("aria-current", "page");
+      }
+      b.disabled = page < 1 || page > count || page === current;
+      b.addEventListener("click", function () { show(page); });
+      nav.appendChild(b);
+    }
+
+    function show(page) {
+      rows.forEach(function (row, i) {
+        row.hidden = Math.floor(i / size) + 1 !== page;
+      });
+      nav.textContent = "";
+      button("‹", page - 1, page, "Previous page");
+      for (var p = 1; p <= count; p++) {
+        button(String(p), p, page);
+      }
+      button("›", page + 1, page, "Next page");
+    }
+
+    show(1);
+  });
 })();
 </script>

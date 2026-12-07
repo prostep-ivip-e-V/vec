@@ -1,4 +1,4 @@
-{{/* Pages under review below the current page. */}}
+{{/* Pages under review below the current page. Input: the page. */}}
 {{ $current_page := . }}
 {{ $pages := slice }}
 {{ range site.Pages.ByLastmod.Reverse }}
@@ -6,4 +6,4 @@
     {{ $pages = $pages | append . }}
   {{ end }}
 {{ end }}
-{{ partial "specs_history_table" (first 10 $pages) }}
+{{ partial "specs_history_table" (dict "pages" $pages "pageSize" 10) }}

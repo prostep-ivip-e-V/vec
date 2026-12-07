@@ -54,7 +54,7 @@
         {{ if .Params.specs.history }}
         <h2>Latest Changes</h2>
         The following table contains lately changed pages, sorted descending by last change.
-        {{ partial "specs_change_history_index.html" . }}
+        {{ partial "specs_change_history_index.html" (dict "page" .) }}
         {{ end }}
 
         {{ if .Params.specs.toc }}
