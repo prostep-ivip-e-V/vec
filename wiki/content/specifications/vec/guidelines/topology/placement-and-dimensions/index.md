@@ -18,6 +18,7 @@ classes:
   - OnWayPlacement
   - OnPointPlacement
   - Placement
+  - PlacementPoint
   - PlacementPointReference
   - MeasurementPointReference
   - PlaceableElementRole
@@ -29,7 +30,10 @@ classes:
 history:
   - date: 2025-12-22T00:00:00Z
     description: "Clarified semantic difference between SegmentLocation and NodeLocation."
-    ghIusse: "953"
+    ghIssue: "953"
+  - date: 2026-12-07T00:00:00Z
+    description: "Positioning and fastening points (PlacementPoint.primaryPositioning, allowsFastening)."
+    ghIssue: "1239"
 
 menu:
   vec-guidelines:
@@ -152,6 +156,33 @@ Please note that the actual definition of the {{< vec-class PlacementPoint >}}s 
 
 It can also be seen, that the `ValueCalculated`-attribute of {{< vec-class Dimension >}} is set to `false`, indicating that the dimension value is explicitly defined. Since a {{< vec-class MeasurementPoint >}} is an arbitrary point on the component the dimension value can not be derived from topology and placement information alone.
 
+
+### Positioning and Fastening Points
+
+{{< gh-review "1239" >}}
+
+{{% callout note %}}
+This section applies to VEC 2.3 and later.
+{{% /callout %}}
+
+A {{< vec-class PlacementPoint >}} can serve two purposes, which can also be combined:
+
+- A **positioning point** (`primaryPositioning=true`) defines the position of the component in relation to the topology.
+- A **fastening point** (`allowsFastening=true`) is a point where the component can be physically fastened to the harness, e.g. with a cable tie, a clip or by taping.
+
+The location of a positioning point on the component is defined by conventions of the design process, which are usually specific to the component type. Typically, a characteristic feature of the component is used to derive a geometric reference, e.g. a plane in the 3D model. The intersection of this reference with a segment of the harness defines the point. The values in the product definition that describe the position of the component in the topology, e.g. the `offset` of a {{< vec-class SegmentLocation >}}, refer to the positioning points. A component can have more than one positioning point (e.g. the bracket in the [previous section](#multiple-locations-with-dimensions)); they define the position together.
+
+{{< figure src="positioning-fastening-illustration.svg" title="Positioning and Fastening Points of a Fixing (Illustration)" numbered="true" lightbox="true">}}
+
+The figure shows a fixing clip on the segment `SEG-1`. According to the convention for this component type, the reference plane is derived from the axis of the bolt by which the clip is fixed to the vehicle body. The intersection of this plane with `SEG-1` is the positioning point. It is placed with a {{< vec-class SegmentLocation >}}, and the offset of 500 mm refers to this point. The clip is fastened to the bundle with two cable ties to the left and right of the bolt. These are fastening points, but not positioning points.
+
+The following rules apply:
+
+- If `primaryPositioning` is not specified, its value is `true`. Placement points of existing data, and of components that do not distinguish fastening points, are therefore positioning points. A fastening point that does not define the position of the component must be marked explicitly with `primaryPositioning=false`.
+- If `allowsFastening` is not specified, no statement is made about the fastening.
+- A placement point can be a positioning point and a fastening point at the same time, e.g. for a fixing with an integrated cable tie at its reference point.
+- A placement point that is neither a positioning point nor a fastening point should not be defined. A point that is only relevant for dimensioning is a {{< vec-class MeasurementPoint >}} (see [Multiple Locations with Dimensions](#multiple-locations-with-dimensions)).
+- A placement point with `primaryPositioning=false` does not have to be placed in the topology. If it is placed (with a {{< vec-class PlacementPointReference >}} and a {{< vec-class Location >}}), its location results from the positioning points and the geometry of the component and shall be consistent with them. Such a point shall not be used to determine the position of the component.
 
 ## Default Dimensions 
 {{< figure src="default-dimension.svg" title="Default Dimensions " numbered="true" lightbox="true">}}
