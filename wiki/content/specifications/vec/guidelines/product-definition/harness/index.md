@@ -101,7 +101,6 @@ classes:
   - DocumentBasedInstruction
   - SIUnit
   - CustomUnit
-  - UsageNode
 
 history:
   - date: 2025-02-13
@@ -154,8 +153,6 @@ history:
     description: "Open topics completed (wiring groups, modular slots); last work-in-progress marker removed."
   - date: 2026-12-09T00:00:00Z
     description: "Bill of material: occurrences outside of modules decided (own control information vs. engineering error)."
-  - date: 2026-12-09T00:00:00Z
-    description: "Custom properties: the VOBES eqt_reference_id is a connection template, not a usage node."
 
 links:
   - icon_pack: fas
@@ -2256,8 +2253,6 @@ Where the VEC representation is attached depends on the KBL element and on the m
           <Value>L2.1</Value>
         </CustomProperty>
 ```
-
-The `eqt_reference_id` in the example is such a dialect specific instruction of VOBES. It does not identify the usage node (_Verwendungsstelle_) of an E/E component, but its connection template (_Anschlussschablone_): for the usage node `W48` (e.g. the rear right interior light), `W48.1` is the first alternative of `W48`. The KBL has no concept for either of them, so neither can be mapped to the {{<vec-class UsageNode>}} concept of the VEC (see [Usage Nodes]({{<relref "../../key-concepts/usage-nodes">}})), and the `eqt_reference_id` remains a custom property. VOBES 2025 closes this gap outside the KBL: its VEC export adds the system schematic and links it to the harness data.
 
 {{% callout note %}}
 The reference implementation maps only instructions with the classification `custom property` (or without classification) and writes all of them as {{<vec-class SimpleValueProperty>}}.
