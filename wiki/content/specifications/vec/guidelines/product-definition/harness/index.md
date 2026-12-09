@@ -6,7 +6,7 @@ toc: true
 authors: [ "becker"]
 categories: []
 date: 2025-02-13
-lastmod: 2026-10-28T12:00:00+01:00
+lastmod: 2026-12-09T12:00:00+01:00
 draft: false
 review: true
 
@@ -101,6 +101,7 @@ classes:
   - DocumentBasedInstruction
   - SIUnit
   - CustomUnit
+  - UsageNode
 
 history:
   - date: 2025-02-13
@@ -151,6 +152,10 @@ history:
     description: "Basic data types: numerical values, localized strings and placeholders, custom properties and instructions, units."
   - date: 2026-10-28T00:00:00Z
     description: "Open topics completed (wiring groups, modular slots); last work-in-progress marker removed."
+  - date: 2026-12-09T00:00:00Z
+    description: "Bill of material: occurrences outside of modules decided (own control information vs. engineering error)."
+  - date: 2026-12-09T00:00:00Z
+    description: "Custom properties: the VOBES eqt_reference_id is a connection template, not a usage node."
 
 links:
   - icon_pack: fas
@@ -1669,8 +1674,15 @@ Based on the module {{<vec-class PartOccurrence >}}s, now a {{<vec-class PartStr
     </Specification>
 ```
 
-{{% callout warning %}}
-**To be decided:** In the KBL, not all occurrences of a harness belong to a module (in the example file, e.g., the multi-fuse `MF1`, the connector `XA.L2.1` and the splice `D50`). Such occurrences are part of the harness in any case or carry their own control information (see [Composite Parts – Layers and Control Information]({{< relref "../composite-parts#layers-and-control-information" >}})). Since they are not contained in any module, they would not be part of any bill of material if the harness {{<vec-class PartStructureSpecification >}} references only the module occurrences. It is proposed that these occurrences are referenced directly as `InBillOfMaterial` by the {{<vec-class PartStructureSpecification >}} of the harness. Instantiated subcomponents of assemblies (the `Specified_..._occurrence`s, e.g. `MF1_F1`) are excluded: only the occurrence of the assembly itself is part of the bill of material (see [Composite Parts – Usage of an Assembly]({{< relref "../composite-parts#usage-of-an-assembly" >}})). The reference implementation currently references only the module occurrences.
+**Occurrences outside of modules.** In the KBL, not all occurrences of a harness belong to a module (in the example file, e.g., the multi-fuse `MF1`, the connector `XA.L2.1` and the splice `D50`). Since they are not contained in any module, they would not be part of any bill of material if the harness {{<vec-class PartStructureSpecification >}} referenced only the module occurrences. Instantiated subcomponents of assemblies (the `Specified_..._occurrence`s, e.g. `MF1_F1`) are not affected: only the occurrence of the assembly itself is part of the bill of material (see [Composite Parts – Usage of an Assembly]({{< relref "../composite-parts#usage-of-an-assembly" >}})). For the remaining occurrences, two cases have to be distinguished:
+
+- **Occurrences with their own control information.** Typical examples are T-parts (_T-Teile_) and completion scopes (_Komplettierungsumfänge_). They are expressed with module lists or with occurrences that carry their own control information, both defined by {{<kbl-class Module_configuration>}}s directly under the harness (see [Module Configurations Defined Directly under the Harness]({{<relref "#module-configurations-defined-directly-under-the-harness">}}) and [Composite Parts – Layers and Control Information]({{< relref "../composite-parts#layers-and-control-information" >}})). Such occurrences are controlled in the same way as a module. Therefore, they are referenced directly as `InBillOfMaterial` by the {{<vec-class PartStructureSpecification >}} of the harness, next to the module occurrences.
+- **Occurrences without control information.** An occurrence that belongs neither to a module nor to an assembly and that has no control information of its own is usually an engineering error in the source data. There are legitimate exceptions: a repair harness (_Reparaturleitungssatz_), for example, may need a connector into which the open wire ends can be pinned, although the connector itself is not part of the scope of delivery (_Lieferumfang_). Such an occurrence is not part of the bill of material of the harness.
+
+{{% callout note %}}
+The multi-fuse `MF1`, the connector `XA.L2.1` and the splice `D50` of the example file belong to the second case: the example file contains no {{<kbl-class Module_configuration>}} that controls them.
+
+The reference implementation supports module lists and occurrences with their own control information (see [Module Configurations Defined Directly under the Harness]({{<relref "#module-configurations-defined-directly-under-the-harness">}})). However, it currently references only the module occurrences in the bill of material of the harness.
 {{% /callout %}}
 
 **Harness configurations.** A {{<kbl-class Harness_configuration>}} defines a variant of the harness as a set of modules. It is mapped like a module on the next level: a {{<vec-class PartVersion>}} for the configuration and a {{<vec-class PartStructureSpecification>}} with `Content=Variant`, which references the module {{<vec-class PartOccurrence >}}s of the `Modules` of the configuration as `InBillOfMaterial`. The reference implementation does not convert harness configurations yet.
@@ -2244,6 +2256,8 @@ Where the VEC representation is attached depends on the KBL element and on the m
           <Value>L2.1</Value>
         </CustomProperty>
 ```
+
+The `eqt_reference_id` in the example is such a dialect specific instruction of VOBES. It does not identify the usage node (_Verwendungsstelle_) of an E/E component, but its connection template (_Anschlussschablone_): for the usage node `W48` (e.g. the rear right interior light), `W48.1` is the first alternative of `W48`. The KBL has no concept for either of them, so neither can be mapped to the {{<vec-class UsageNode>}} concept of the VEC (see [Usage Nodes]({{<relref "../../key-concepts/usage-nodes">}})), and the `eqt_reference_id` remains a custom property. VOBES 2025 closes this gap outside the KBL: its VEC export adds the system schematic and links it to the harness data.
 
 {{% callout note %}}
 The reference implementation maps only instructions with the classification `custom property` (or without classification) and writes all of them as {{<vec-class SimpleValueProperty>}}.
