@@ -78,6 +78,10 @@ Do **not** model the termination as a {{< vec-class Connection >}} (or deprecate
 
 The example is an ECU _ECU-CAN_ with one connector _A_ and the pins _1_ (_CAN-High_) and _2_ (_CAN-Low_). Between the two pins a termination resistor _R1_ with 120 Ω is integrated. The ECU is used as _A100_ in a system schematic and in a harness.
 
+{{< figure src="bus-termination.svg" lightbox="true" title="E/E Component with Bus Termination Resistor" numbered="true" >}}
+
+The figure shows the internal connectivity of the example: the bus lines _CAN-High_ and _CAN-Low_ (dashed) end at the pins _A.1_ and _A.2_ of the ECU. Inside the ECU, the connections _CAN-H-TERM_ and _CAN-L-TERM_ connect these pins with the terminals of the resistor _R1_.
+
 {{% callout note %}}
 The complete example is available for download as a VEC file at the bottom of this page, see [Additional Resources]({{< relref "#additional-resources" >}}).
 {{% /callout %}}
