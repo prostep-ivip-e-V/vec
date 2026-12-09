@@ -13,6 +13,9 @@ draft: false
 review: true
 
 history:
+  - date: 2026-12-09
+    description: "Link to bus termination"
+    ghIssue: "727"
   - date: 2026-10-19
     description: "Link to E/E components with pigtail"
     ghIssue: "1127"
@@ -30,6 +33,7 @@ menu:
 weight: 11000
 ---
 {{< gh-review "1127" >}}
+{{< gh-review "727" >}}
 
 E/E components, represented in the VEC by the {{< vec-class "eecomponentspecification" >}} and 
 {{< vec-class "eecomponentrole" >}}, summarize all kinds of components with a more or less 
@@ -44,7 +48,7 @@ the following (optional) aspects:
 
 E/E Components in terms of the VEC can be for example:
 
-  * ECU's
+  * ECU's (see also [Bus Termination]({{< relref "bus-termination" >}}))
   * [Relays]({{< relref "relays" >}})
   * [Fuses]({{< relref "fuses" >}})
   * [Multifuses]({{< relref "multi-fuses" >}})
