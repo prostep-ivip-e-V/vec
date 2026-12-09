@@ -1,0 +1,239 @@
+<?xml version="1.0" ?>
+<vec:VecContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:vec="http://www.prostep.org/ecad-if/2011/vec" id="VecContent_00000" xsi:schemaLocation="">
+  <VecVersion>2.2.0</VecVersion>
+  <GeneratingSystemName>VEC Samples</GeneratingSystemName>
+  <DateOfCreation>2026-12-09T12:40:46.565863935Z</DateOfCreation>
+  <GeneratingSystemVersion>0.0.1</GeneratingSystemVersion>
+  <DocumentVersion id="DocumentVersion_00001">
+    <CompanyName>Acme Inc.</CompanyName>
+    <DocumentNumber>DRAW-ECU-CAN</DocumentNumber>
+    <DocumentType>PartMaster</DocumentType>
+    <DocumentVersion>1</DocumentVersion>
+    <ReferencedPart>PartVersion_00057</ReferencedPart>
+    <Specification xsi:type="vec:GeneralTechnicalPartSpecification" id="GeneralTechnicalPartSpecification_00002">
+      <Identification>GTPS-ECU-CAN</Identification>
+      <DescribedPart>PartVersion_00057</DescribedPart>
+    </Specification>
+    <Specification xsi:type="vec:ConnectionSpecification" id="ConnectionSpecification_00003">
+      <Identification>SCHEMATIC</Identification>
+      <ComponentNode id="ComponentNode_00004">
+        <Identification>ECU-CAN</Identification>
+        <ChildNode id="ComponentNode_00005">
+          <Identification>R1</Identification>
+          <ComponentConnector id="ComponentConnector_00006">
+            <Identification>A</Identification>
+            <ComponentPort id="ComponentPort_00007">
+              <Identification>1</Identification>
+            </ComponentPort>
+            <ComponentPort id="ComponentPort_00008">
+              <Identification>2</Identification>
+            </ComponentPort>
+          </ComponentConnector>
+        </ChildNode>
+        <ComponentConnector id="ComponentConnector_00009">
+          <Identification>A</Identification>
+          <ComponentPort id="ComponentPort_00010">
+            <Identification>1</Identification>
+            <Description xsi:type="vec:LocalizedString" id="LocalizedString_00011">
+              <LanguageCode>En</LanguageCode>
+              <Value>CAN-High</Value>
+            </Description>
+          </ComponentPort>
+          <ComponentPort id="ComponentPort_00012">
+            <Identification>2</Identification>
+            <Description xsi:type="vec:LocalizedString" id="LocalizedString_00013">
+              <LanguageCode>En</LanguageCode>
+              <Value>CAN-Low</Value>
+            </Description>
+          </ComponentPort>
+        </ComponentConnector>
+      </ComponentNode>
+      <Connection id="Connection_00014">
+        <Identification>CAN-H-TERM</Identification>
+        <ConnectionEnd id="ConnectionEnd_00015">
+          <Identification>ECU-CAN.A.1</Identification>
+          <IsExternalEnd>false</IsExternalEnd>
+          <ConnectedComponentPort>ComponentPort_00010</ConnectedComponentPort>
+        </ConnectionEnd>
+        <ConnectionEnd id="ConnectionEnd_00016">
+          <Identification>R1.A.1</Identification>
+          <IsExternalEnd>true</IsExternalEnd>
+          <ConnectedComponentPort>ComponentPort_00007</ConnectedComponentPort>
+        </ConnectionEnd>
+      </Connection>
+      <Connection id="Connection_00017">
+        <Identification>CAN-L-TERM</Identification>
+        <ConnectionEnd id="ConnectionEnd_00018">
+          <Identification>ECU-CAN.A.2</Identification>
+          <IsExternalEnd>false</IsExternalEnd>
+          <ConnectedComponentPort>ComponentPort_00012</ConnectedComponentPort>
+        </ConnectionEnd>
+        <ConnectionEnd id="ConnectionEnd_00019">
+          <Identification>R1.A.2</Identification>
+          <IsExternalEnd>true</IsExternalEnd>
+          <ConnectedComponentPort>ComponentPort_00008</ConnectedComponentPort>
+        </ConnectionEnd>
+      </Connection>
+    </Specification>
+    <Specification xsi:type="vec:PluggableTerminalSpecification" id="PluggableTerminalSpecification_00020">
+      <Identification>PTC-EE-COMP-PIN</Identification>
+      <TerminalType>Standard</TerminalType>
+    </Specification>
+    <Specification xsi:type="vec:ConnectorHousingSpecification" id="ConnectorHousingSpecification_00021">
+      <Identification>CHS-A</Identification>
+      <Slot xsi:type="vec:Slot" id="Slot_00022">
+        <SlotNumber>X</SlotNumber>
+        <Cavity id="Cavity_00023">
+          <CavityNumber>1</CavityNumber>
+        </Cavity>
+        <Cavity id="Cavity_00024">
+          <CavityNumber>2</CavityNumber>
+        </Cavity>
+      </Slot>
+    </Specification>
+    <Specification xsi:type="vec:EEComponentSpecification" id="EEComponentSpecification_00025">
+      <Identification>EECS-ECU-CAN</Identification>
+      <DescribedPart>PartVersion_00057</DescribedPart>
+      <ComponentNode>ComponentNode_00004</ComponentNode>
+      <HousingComponent id="HousingComponent_00026">
+        <Identification>A</Identification>
+        <ComponentConnector>ComponentConnector_00009</ComponentConnector>
+        <HousingSpecification>ConnectorHousingSpecification_00021</HousingSpecification>
+        <PinComponent id="PinComponent_00027">
+          <Identification>1</Identification>
+          <ComponentPort>ComponentPort_00010</ComponentPort>
+          <PinSpecification>PluggableTerminalSpecification_00020</PinSpecification>
+          <ReferencedCavity>Cavity_00023</ReferencedCavity>
+        </PinComponent>
+        <PinComponent id="PinComponent_00028">
+          <Identification>2</Identification>
+          <ComponentPort>ComponentPort_00012</ComponentPort>
+          <PinSpecification>PluggableTerminalSpecification_00020</PinSpecification>
+          <ReferencedCavity>Cavity_00024</ReferencedCavity>
+        </PinComponent>
+      </HousingComponent>
+    </Specification>
+    <Specification xsi:type="vec:EEComponentSpecification" id="EEComponentSpecification_00029">
+      <CustomProperty xsi:type="vec:NumericalValueProperty" id="NumericalValueProperty_00030">
+        <PropertyType>Resistance</PropertyType>
+        <Value id="NumericalValue_00031">
+          <UnitComponent>SIUnit_00058</UnitComponent>
+          <ValueComponent>120.0</ValueComponent>
+        </Value>
+      </CustomProperty>
+      <Identification>EECS-R1</Identification>
+    </Specification>
+    <Specification xsi:type="vec:PartStructureSpecification" id="PartStructureSpecification_00032">
+      <Identification>STRUCTURE</Identification>
+      <DescribedPart>PartVersion_00057</DescribedPart>
+      <InBillOfMaterial>PartUsage_00034</InBillOfMaterial>
+    </Specification>
+    <Specification xsi:type="vec:PartUsageSpecification" id="PartUsageSpecification_00033">
+      <Identification>VIRTUAL COMPONENTS</Identification>
+      <PartUsage id="PartUsage_00034">
+        <Identification>R1</Identification>
+        <Role xsi:type="vec:EEComponentRole" id="EEComponentRole_00035">
+          <Identification>R1</Identification>
+          <EEComponentSpecification>EEComponentSpecification_00029</EEComponentSpecification>
+          <ComponentNode>ComponentNode_00005</ComponentNode>
+        </Role>
+        <PrimaryPartUsageType>EEComponent</PrimaryPartUsageType>
+        <PartOrUsageRelatedSpecification>EEComponentSpecification_00029</PartOrUsageRelatedSpecification>
+      </PartUsage>
+    </Specification>
+  </DocumentVersion>
+  <DocumentVersion id="DocumentVersion_00036">
+    <CompanyName>Acme Inc.</CompanyName>
+    <DocumentNumber>SCHEMATIC</DocumentNumber>
+    <DocumentVersion>1</DocumentVersion>
+    <Specification xsi:type="vec:ConnectionSpecification" id="ConnectionSpecification_00037">
+      <Identification>SCHEMATIC</Identification>
+      <ComponentNode id="ComponentNode_00038">
+        <Identification>A100</Identification>
+        <ComponentConnector id="ComponentConnector_00039">
+          <Identification>A</Identification>
+          <ComponentPort id="ComponentPort_00040">
+            <Identification>1</Identification>
+          </ComponentPort>
+          <ComponentPort id="ComponentPort_00041">
+            <Identification>2</Identification>
+          </ComponentPort>
+        </ComponentConnector>
+      </ComponentNode>
+    </Specification>
+    <Specification xsi:type="vec:ReusageSpecification" id="ReusageSpecification_00042">
+      <Identification>RS-DRAW-ECU-CAN-SCHEMATIC</Identification>
+      <Reusage id="Reusage_00043">
+        <Template>ComponentNode_00004</Template>
+        <Usage>ComponentNode_00038</Usage>
+      </Reusage>
+      <Reusage id="Reusage_00044">
+        <Template>ComponentConnector_00009</Template>
+        <Usage>ComponentConnector_00039</Usage>
+      </Reusage>
+      <Reusage id="Reusage_00045">
+        <Template>ComponentPort_00010</Template>
+        <Usage>ComponentPort_00040</Usage>
+      </Reusage>
+      <Reusage id="Reusage_00046">
+        <Template>ComponentPort_00012</Template>
+        <Usage>ComponentPort_00041</Usage>
+      </Reusage>
+    </Specification>
+  </DocumentVersion>
+  <DocumentVersion id="DocumentVersion_00047">
+    <CompanyName>Acme Inc.</CompanyName>
+    <DocumentNumber>HARNESS-1</DocumentNumber>
+    <DocumentType>HarnessDescription</DocumentType>
+    <DocumentVersion>1</DocumentVersion>
+    <Specification xsi:type="vec:CompositionSpecification" id="CompositionSpecification_00048">
+      <Identification>COMPONENTS</Identification>
+      <Component id="PartOccurrence_00049">
+        <Identification>A100*1</Identification>
+        <Role xsi:type="vec:EEComponentRole" id="EEComponentRole_00050">
+          <Identification>A100*1</Identification>
+          <EEComponentSpecification>EEComponentSpecification_00025</EEComponentSpecification>
+          <ComponentNode>ComponentNode_00038</ComponentNode>
+<!--Embedded ConnectorHousingRole omitted.-->
+          <HousingComponentRef id="HousingComponentReference_00051">
+            <Identification>A</Identification>
+            <ComponentConnector>ComponentConnector_00039</ComponentConnector>
+            <HousingComponent>HousingComponent_00026</HousingComponent>
+            <PinComponentRef id="PinComponentReference_00052">
+              <Identification>1</Identification>
+              <PinComponent>PinComponent_00027</PinComponent>
+              <TerminalRole xsi:type="vec:PluggableTerminalRole" id="PluggableTerminalRole_00053">
+                <Identification>1</Identification>
+                <ComponentPort>ComponentPort_00040</ComponentPort>
+                <TerminalSpecification>PluggableTerminalSpecification_00020</TerminalSpecification>
+              </TerminalRole>
+            </PinComponentRef>
+            <PinComponentRef id="PinComponentReference_00054">
+              <Identification>2</Identification>
+              <PinComponent>PinComponent_00028</PinComponent>
+              <TerminalRole xsi:type="vec:PluggableTerminalRole" id="PluggableTerminalRole_00055">
+                <Identification>2</Identification>
+                <ComponentPort>ComponentPort_00041</ComponentPort>
+                <TerminalSpecification>PluggableTerminalSpecification_00020</TerminalSpecification>
+              </TerminalRole>
+            </PinComponentRef>
+          </HousingComponentRef>
+        </Role>
+        <Role xsi:type="vec:PartWithSubComponentsRole" id="PartWithSubComponentsRole_00056">
+          <Identification>A100*1</Identification>
+          <PartStructureSpecification>PartStructureSpecification_00032</PartStructureSpecification>
+        </Role>
+        <Part>PartVersion_00057</Part>
+      </Component>
+    </Specification>
+  </DocumentVersion>
+  <PartVersion id="PartVersion_00057">
+    <CompanyName>Acme Inc.</CompanyName>
+    <PartNumber>ECU-CAN</PartNumber>
+    <PartVersion>1</PartVersion>
+    <PrimaryPartType>EEComponent</PrimaryPartType>
+  </PartVersion>
+  <Unit xsi:type="vec:SIUnit" id="SIUnit_00058">
+    <SiUnitName>Ohm</SiUnitName>
+  </Unit>
+</vec:VecContent>
