@@ -63,7 +63,7 @@ In the VEC the termination resistor is an **internal subcomponent** of the E/E c
 
 | Layer | Element | In the example |
 |---|---|---|
-| Logical (master data) | child {{< vec-class ComponentNode >}} of the E/E component's {{< vec-class ComponentNode >}}, with one {{< vec-class ComponentPort >}} per resistor terminal | _R1_ with ports _A.1_ and _A.2_ |
+| Logical (master data) | child {{< vec-class ComponentNode >}} of the E/E component's {{< vec-class ComponentNode >}}, with two {{< vec-class ComponentPort >}}s | _R1_ with ports _A.1_ and _A.2_ |
 | Logical (master data) | one {{< vec-class Connection >}} per bus line, from the port of the E/E component to the port of the resistor | _CAN-H-TERM_ (_A.1_ – _R1.A.1_), _CAN-L-TERM_ (_A.2_ – _R1.A.2_) |
 | Physical (master data) | {{< vec-class PartUsage >}} with an {{< vec-class EEComponentRole >}} that references the child {{< vec-class ComponentNode >}} | _R1_ |
 | Physical (master data) | {{< vec-class EEComponentSpecification >}} of the resistor with the resistance | _EECS-R1_, 120 Ω |
@@ -80,7 +80,7 @@ The example is an ECU _ECU-CAN_ with one connector _A_ and the pins _1_ (_CAN-Hi
 
 {{< figure src="bus-termination.svg" lightbox="true" title="E/E Component with Bus Termination Resistor" numbered="true" >}}
 
-The figure shows the internal connectivity of the example: the bus lines _CAN-High_ and _CAN-Low_ (dashed) end at the pins _A.1_ and _A.2_ of the ECU. Inside the ECU, the connections _CAN-H-TERM_ and _CAN-L-TERM_ connect these pins with the terminals of the resistor _R1_.
+The figure shows the internal connectivity of the example: the bus lines _CAN-High_ and _CAN-Low_ (dashed) end at the pins _A.1_ and _A.2_ of the ECU. Inside the ECU, the connections _CAN-H-TERM_ and _CAN-L-TERM_ connect these pins with the {{< vec-class ComponentPort >}}s _A.1_ and _A.2_ of the resistor _R1_.
 
 {{% callout note %}}
 The complete example is available for download as a VEC file at the bottom of this page, see [Additional Resources]({{< relref "#additional-resources" >}}).
