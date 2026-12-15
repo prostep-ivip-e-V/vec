@@ -7,7 +7,7 @@ authors: ["becker"]
 tags: []
 categories: []
 date: 2025-07-08
-lastmod: 2025-07-08
+lastmod: 2026-12-09
 draft: false
 review: true
 
@@ -23,6 +23,9 @@ classes:
   - Reusage
 
 history:
+  - date: 2026-12-09
+    description: "Modeling depth, link to the bus termination guideline"
+    ghIssue: "727"
   - date: 2026-10-21
     description: "No deprecated WireSpecification.wireElementSpecification in the example"
     ghIssue: "1211"
@@ -50,11 +53,13 @@ This Guideline applies to VEC 2.2 and later.
 {{% callout note %}}
 Before reading these implementation guidelines, it is highly recommended to read the "Internal Connectivity" section and its subsections in the VEC Online Model Description first.
 {{% /callout %}}
+{{< gh-review "727" >}}
+
 With VEC version 2.2, a unified modeling approach for the internal connectivity of E/E-components has been introduced. This enhancement establishes a clear separation between the logical interconnection and the physical characteristics of internal connections and subcomponents.
 
 To achieve this, proven VEC concepts from system schematic modeling and wiring representations are reused. At the same time, the new modeling approach offers two significant advantages:
 
-- It enables a more flexible and open representation of complex aspects of internal connectivity, such as termination resistors or eFuses.
+- It enables a more flexible and open representation of complex aspects of internal connectivity, such as termination resistors (see [Bus Termination]({{< relref "../bus-termination" >}})) or eFuses.
 - It allows the consistent use of library components both in the system schematic and on the wiring level.
 
 This approach builds on existing concepts like {{<vec-class "ConnectionSpecification" >}}, {{<vec-class "ComponentNode" >}}, and {{<vec-class "PartUsage" >}} to enable a structured and traceable definition of internal behavior within E/E-components.
@@ -91,6 +96,12 @@ As shown in the conceptual illustration, full traceability is ensured within the
 - **Vertically**: from the physical layer (bottom) to the logical layer (top).
 
 These directional references are realized through appropriate VEC concepts and allow consistent navigation and validation across different modeling perspectives.
+
+### Modeling Depth
+
+{{< gh-review "727" >}}
+
+The approach allows an arbitrarily detailed description of the inside of an E/E component. However, the VEC is not intended for the circuit design of E/E components. Internal elements should only be modeled if they are relevant for the electrical behavior of the component at its external interface or for its physical description in the wiring harness context, e.g. integrated fuses and relays, internal bridges and distributions, or termination resistors. Electronic circuits (e.g. transistors, ICs) are not modeled.
 
 ## Concrete Example
 
