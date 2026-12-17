@@ -1334,6 +1334,8 @@
 {"from": "/specifications/vec/guidelines/elog-layers/architecture/", "from_kind": "guideline", "to": "NetworkPort", "to_kind": "class", "source": "frontmatter"}
 {"from": "NetType", "from_kind": "class", "to": "/specifications/vec/guidelines/elog-layers/architecture/", "to_kind": "guideline", "source": "frontmatter"}
 {"from": "/specifications/vec/guidelines/elog-layers/architecture/", "from_kind": "guideline", "to": "NetType", "to_kind": "class", "source": "frontmatter"}
+{"from": "Signal", "from_kind": "class", "to": "/specifications/vec/guidelines/elog-layers/architecture/", "to_kind": "guideline", "source": "frontmatter"}
+{"from": "/specifications/vec/guidelines/elog-layers/architecture/", "from_kind": "guideline", "to": "Signal", "to_kind": "class", "source": "frontmatter"}
 {"from": "Connection", "from_kind": "class", "to": "/specifications/vec/guidelines/elog-layers/architecture/", "to_kind": "guideline", "source": "inline-shortcode"}
 {"from": "/specifications/vec/guidelines/elog-layers/architecture/", "from_kind": "guideline", "to": "Connection", "to_kind": "class", "source": "inline-shortcode"}
 {"from": "ComponentNode", "from_kind": "class", "to": "/specifications/vec/guidelines/elog-layers/architecture/", "to_kind": "guideline", "source": "inline-shortcode"}
@@ -1342,8 +1344,6 @@
 {"from": "/specifications/vec/guidelines/elog-layers/architecture/", "from_kind": "guideline", "to": "ComponentPort", "to_kind": "class", "source": "inline-shortcode"}
 {"from": "ComponentConnector", "from_kind": "class", "to": "/specifications/vec/guidelines/elog-layers/architecture/", "to_kind": "guideline", "source": "inline-shortcode"}
 {"from": "/specifications/vec/guidelines/elog-layers/architecture/", "from_kind": "guideline", "to": "ComponentConnector", "to_kind": "class", "source": "inline-shortcode"}
-{"from": "Signal", "from_kind": "class", "to": "/specifications/vec/guidelines/elog-layers/architecture/", "to_kind": "guideline", "source": "inline-shortcode"}
-{"from": "/specifications/vec/guidelines/elog-layers/architecture/", "from_kind": "guideline", "to": "Signal", "to_kind": "class", "source": "inline-shortcode"}
 {"from": "ConnectionSpecification", "from_kind": "class", "to": "/specifications/vec/guidelines/elog-layers/architecture/", "to_kind": "guideline", "source": "inline-shortcode"}
 {"from": "/specifications/vec/guidelines/elog-layers/architecture/", "from_kind": "guideline", "to": "ConnectionSpecification", "to_kind": "class", "source": "inline-shortcode"}
 {"from": "ComponentNode", "from_kind": "class", "to": "/specifications/vec/guidelines/elog-layers/coupling-devices/", "to_kind": "guideline", "source": "frontmatter"}
