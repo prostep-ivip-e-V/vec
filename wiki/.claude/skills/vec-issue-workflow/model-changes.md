@@ -22,6 +22,9 @@ The tools are in `.claude/tools/model/` and are run from the wiki root with `.ve
    A qualified name is the end of the element's name path, separated by `::` (classes,
    attributes, literals, diagrams). The tool writes `<element>.current.html` and a name index
    `qnames.json`. A new element (e.g. a new literal) gets an empty `.current.html` frame by hand.
+   The documentation of an association is kept on the **association**, not on its role end
+   (e.g. `Signal::netType`); the tool falls back to the association for a role end without
+   documentation of its own. Tell the user to paste such texts into the association.
 4. **Write the proposal** in `analysis/model/<id>/proposed.py`
    (`PROPOSED = {'<file name>': ['<paragraph html>', …]}`) and generate the
    `<element>.proposed.html` files:
