@@ -26,6 +26,9 @@ classes:
   - WireElementReference
 
 history:
+  - date: 2026-12-17
+    description: "Added a subsection about the stripping of center strips."
+    ghIssue: "1254"
   - date: 2026-10-21
     description: "Single core example regenerated without the deprecated WireSpecification.wireElementSpecification; listing and download match"
     ghIssue: "1211"
@@ -497,8 +500,14 @@ The _SHIELD_ on the left hand side only defines a _CutBackLength="d"_ since it i
 2. This is a definition of the final result of a "cut & strip" process, it does not imply any order or steps how to achieve this result.
 {{% /callout %}}
 
+### Center Strips
 
+{{< gh-review "1254" >}}
 
+A center strip is a {{<vec-class WireEnd >}} between the two genuine ends of a wire (_PositionOnWire_ between _0.0_ and _1.0_): the insulation is removed in the middle of the wire and another wire is attached to the stripped section. The attributes of such a {{<vec-class WireEnd >}} are interpreted as follows (see figure "Stripping of a Center Strip"):
 
+* The _StrippingLength_ is the total length of the stripped section. The stripped section lies symmetrically around the reference point of the attachment of the other wire. E.g. a _StrippingLength_ of 10 mm means that the insulation is removed 5 mm to each side of this point.
+* _CutBackLength_ and _InsulationPullbackLength_ are only defined for the genuine ends of the wire (_PositionOnWire_ _0.0_ or _1.0_). They are not used for a center strip.
+* The attached wire is contacted with one of its genuine ends; this {{<vec-class WireEnd >}} carries its own lengths.
 
-
+{{< figure numbering="true" src="center-strip.svg" lightbox="true" title="Stripping of a Center Strip" >}}
