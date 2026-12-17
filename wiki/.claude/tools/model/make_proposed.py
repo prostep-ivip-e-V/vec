@@ -28,7 +28,10 @@ def main(spec, out_dir):
             # reuse the frame of the current documentation to keep the diff minimal
             if '<body>' in text and '</body>' in text:
                 head = text[:text.index('<body>') + len('<body>\n')]
-                tail = text[text.rindex('\n', 0, text.rindex('</body>')) + 1:]
+                end = text.rindex('</body>')
+                line_start = text.rindex('\n', 0, end) + 1
+                # text without <p> may end on the </body> line: do not copy it into the tail
+                tail = text[line_start:] if not text[line_start:end].strip() else text[end:]
         target = Path(out_dir) / f'{name}.proposed.html'
         target.write_text(head + body + tail, encoding='utf-8')
         print(target)
