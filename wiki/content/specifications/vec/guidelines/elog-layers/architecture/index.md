@@ -18,6 +18,7 @@ classes:
   - Net
   - NetworkPort
   - NetType
+  - Signal
 
 history:
   - date: 2025-10-30T00:00:00Z
@@ -26,6 +27,9 @@ history:
   - date: 2025-11-06T00:00:00Z
     description: "Extended Architectural Layer with transition to system schematic."
     ghIssue: "575" 
+  - date: 2026-12-17
+    description: "Explained the signal types of the Signals in the transition to the system schematic (primary purpose of the NetType)."
+    ghIssue: "1257"
 
 menu:
   vec-guidelines:
@@ -146,6 +150,8 @@ The _XML_ representation of the above example within the {{< vec-class "NetSpeci
 
 ## Transition to System Schematic Layer
 
+{{< gh-review "1257" >}}
+
 The system schematic layer is one abstraction level below the architectural layer. It adds more detail to the connectivity defined in the architectural layer by differentiating the electrical potentials and connections between components, while still not delving into physical realization details, e.g. wire colors or cross sections. More details regarding the system schematic layer can be found in the [System Schematic Layer]({{< relref "../system-schematic" >}}) guideline. This transition is illustrated in the figure below.
 
 {{< figure src="system-schematic-illustration.svg" lightbox="true" title="Transition to System Schematic (Illustration)" numbered="true">}}
@@ -153,6 +159,8 @@ The system schematic layer is one abstraction level below the architectural laye
 To maintain clarity, we build upon the previous example of the architectural layer, but with a focus on just the _HALL_ network and its two participants, the _DMD_ and _PWED_. A HALL-sensor signal typically consists of three electrical potentials: a power supply voltage, a ground reference, and the actual signal output. In the architectural layer, this entire communication link is represented by a single {{< vec-class "Net" >}} named "PWED-HALL". However, in the system schematic layer, this link is broken down into three distinct {{< vec-class Connection >}}s, each representing one of the electrical potentials involved in the HALL communication. Also note, that the {{< vec-class ComponentNode >}} has a {{< vec-class ComponentPort >}} for each electrical potential. These ports are grouped under a  {{< vec-class ComponentConnector >}}.
 
 The figure belows shows the VEC instantiation of the system schematic layer and the tracability into the network layer, but only for the _PWED_ side and a single connection in order to avoid cluttering of the diagram. Also note that the figure contains {{<vec-class signal>}}s as the pyhsical pendants of the {{< vec-class NetType >}}.
+
+Note that the three {{< vec-class Signal >}}s have different signal types (_Ground_, _Energy_ and _Information_), although they all refer to the {{< vec-class NetType >}} "HALL" with the signal type _Information_. This is intended: the _SignalType_ of a {{< vec-class NetType >}} specifies the primary purpose of its {{< vec-class "Net" >}}s, here the transfer of information from the HALL sensor. To implement this purpose on the electrical level, other signal types are required as well. Another example is a charging bus: its primary purpose is _Energy_, but it needs _Information_ signals for the handshake and the control of the charging.
 
 {{< figure src="transition-system-schematic.svg" lightbox="true" title="Transition to System Schematic Layer in VEC" numbered="true">}}
 
