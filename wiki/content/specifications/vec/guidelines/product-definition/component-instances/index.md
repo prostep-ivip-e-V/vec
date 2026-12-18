@@ -16,6 +16,8 @@ classes:
   - CompositionSpecification
   - PartUsageSpecification
   - PartStructureSpecification
+  - PartVersion
+  - OccurrenceOrUsage
 
 history:
   - date: 2022-10-21
@@ -39,6 +41,9 @@ history:
   - date: 2026-10-09
     description: "Link to Composite Parts – Assemblies"
     ghIssue: "1192"
+  - date: 2026-12-18
+    description: "A PartOccurrence shall reference a PartVersion; PartUsage for instances without a part number; migration of existing data"
+    ghIssue: "1265"
 
 links:
   - icon_pack: fas
@@ -84,6 +89,27 @@ A {{< vec-class "PartUsage" >}} shall reference all {{< vec-class PartOrUsageRel
 {{< figure src="part-usage-specifications.svg" title="_PartUsage_ with its _Specifications_ and _Roles_" numbered="true" lightbox="true">}}
 
 In the example from the beginning (figure "Comparison of PartUsages and PartOccurrences"), the {{< vec-class PartUsage >}} references the specifications from a _PartMaster_ {{< vec-class DocumentVersion >}}. However, this approach is not mandatory and the only reason here, is to keep the example as simple as possible. Depending on the context, different approaches to provide a {{< vec-class "PartUsage" >}} with specifications are possible. Reusing existing part master data (as shown in the example) is one. Putting the specifications in an independent {{< vec-class DocumentVersion >}} (e.g. a company standard or a type definition) is another one and last but not least, the specifications could also be defined in the same context as the {{< vec-class PartUsage >}}s.
+
+## Instances without a Part Number
+
+{{< gh-review "1265" >}}
+
+A {{< vec-class PartOccurrence >}} **shall** always reference the {{< vec-class PartVersion >}} it instantiates (`Part`). If no part number is defined for an instance of a component, because it is not possible yet or not intended, a {{< vec-class PartUsage >}} **shall** be used instead. A {{< vec-class PartVersion >}} **shall not** be created for the sole purpose of satisfying this reference (a _pseudo PartVersion_).
+
+This follows from the definition of the two concepts (see {{< vec-diagram "instances-of-components/instantiation-of-components" >}}): a {{< vec-class PartOccurrence >}} is _"an instance of a component with a specified part number"_, whereas a {{< vec-class PartUsage >}} describes an instance by referencing its specifications directly. A {{< vec-class PartOccurrence >}} without a `Part` is neither of the two and cannot be interpreted reliably by a receiving system: it claims to be a concrete piece of the product, but names no component. Typical cases for a {{< vec-class PartUsage >}} are requirements in early design phases (see [Realization of PartUsages with PartOccurrences]({{< relref "#realization-of-partusages-with-partoccurrences" >}})) and subcomponents of an assembly without a part number of their own (see [Composite Parts – Assemblies]({{< relref "../composite-parts#assemblies" >}})).
+
+Formally, the association `PartOccurrence.Part` has a multiplicity of `0..1`. This optionality is a legacy of VEC 1.1, where a {{< vec-class PartUsage >}} could not be referenced as `InBillOfMaterial` of a {{< vec-class PartStructureSpecification >}} and therefore could not appear in a bill of material. Converters from the KBL and from other formats used {{< vec-class PartOccurrence >}}s without a `Part` for components that carry no part number in the source data. Since VEC 1.2, `InBillOfMaterial` references {{< vec-class OccurrenceOrUsage >}}s, so a {{< vec-class PartUsage >}} can be used wherever such a {{< vec-class PartOccurrence >}} was used. The multiplicity is retained for reasons of backward compatibility only. It is planned to change it to `1` in the next major version of the VEC ([#1264](https://github.com/prostep-ivip-e-V/vec/issues/1264)).
+
+### Migration of Existing Data
+
+Replacing a {{< vec-class PartOccurrence >}} without a `Part` by a {{< vec-class PartUsage >}} does not lose information. Almost all associations that reference component instances are typed on the common base class {{< vec-class OccurrenceOrUsage >}} (e.g. `PartStructureSpecification.InBillOfMaterial`, `PartWithSubComponentsRole.SubComponent`, `OccurrenceOrUsage.ReferenceElement`, `ModuleList.CompletionComponents`), and variant management references {{< vec-class ConfigurableElement >}}s. Routing, placement and contacting reference the {{< vec-class Role >}}s of an instance and are not affected.
+
+1. Move the element from the {{< vec-class CompositionSpecification >}} into a {{< vec-class PartUsageSpecification >}} of the same {{< vec-class DocumentVersion >}}. Keep its `Identification`, `AliasId`s, `Description`s and all contained {{< vec-class Role >}}s.
+2. Set `PrimaryPartUsageType` to the {{< vec-class PrimaryPartType >}} of the component. For converted data, it can normally be derived from the type of its {{< vec-class Role >}}s.
+3. Reference the specifications that describe the component as `PartOrUsageRelatedSpecification` (see [Relationship to Part Master Data]({{< relref "#relationship-to-part-master-data" >}})). These include the specifications referenced by the contained {{< vec-class Role >}}s: since a {{< vec-class Role >}} always references its specification, the type information of such an instance is not lost.
+4. Replace `InstanciatedOccurrence` by `InstanciatedUsage`, if the instance is a clone of a subcomponent of a composite part.
+
+`AlternativeOccurrence` and `IsSecondaryAlternative` have no counterpart for {{< vec-class PartUsage >}}s. If alternative components are to be specified for an instance without a part number, a {{< vec-class PartSubstitutionSpecification >}} can be used (see [Selection Tables / Part Substitutions]({{< relref "#selection-tables--part-substitutions" >}})).
 
 ## Instantiation with Roles
 
