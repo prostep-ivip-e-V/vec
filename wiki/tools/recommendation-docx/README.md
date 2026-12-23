@@ -75,19 +75,24 @@ tools/recommendation-docx/build-docx.sh /tmp/site /tmp/vec-recommendation-draft.
 python3 tools/recommendation-docx/make-reference.py <template.docx> tools/recommendation-docx/reference.docx
 ```
 
-The wiki deployment (`.github/workflows/hugo.yml`) generates the document with every update
-and publishes it as `specifications/vec/recommendation/vec-recommendation-draft.docx`.
+Generated documents on GitHub:
+
+| Trigger | Where to download |
+|---|---|
+| Pull request changing the recommendation | Workflow run "VEC Recommendation (Word)" of the PR → artifact `vec-recommendation-docx` (90 days) |
+| Tag `recommendation/*` | Pre-release of the tag (permanent) |
+| Merge to `main` | ECAD-WIKI: `specifications/vec/recommendation/vec-recommendation-draft.docx` |
 
 ## Publication Process
 
-1. **Working draft**: chapters are changed by pull requests like any other wiki page
-   (issues, reviews, history). The current Word draft is always available in the wiki.
-2. **Draft for comments**: the working group freezes a state with a git tag (e.g.
-   `recommendation/ed4-draft1`); the Word document generated from this tag is submitted to
-   prostep ivip / VDA for the comment phase.
+1. **Working draft**: the changes for an edition are made on a branch with a pull request
+   (issues, reviews, history). Every push builds the Word document of the PR.
+2. **Draft for comments**: the working group freezes a state with a git tag on the branch
+   (e.g. `recommendation/ed4-draft1`); the Word document of the tag's release is submitted
+   to prostep ivip / VDA for the comment phase.
 3. **Comments** are resolved in the wiki pages (pull requests referencing the comments), not
    in the Word document. A new draft is generated from the next tag.
-4. **Publication**: the final tag is the published edition. The editorial work of the
+4. **Publication**: the final tag is the published edition; then the pull request is merged. The editorial work of the
    publishers (layout, cover, final PDF) happens on the generated document. Editorial changes
    to the wording are transferred back to the wiki pages, so that the next edition starts
    from the published text.
