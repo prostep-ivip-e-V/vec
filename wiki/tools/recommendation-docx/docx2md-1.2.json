@@ -1,0 +1,29 @@
+{
+  "comment": "Baseline of the wiki section: chapters 1-4 and Appendix A of the published 3rd edition (VEC 1.2), without chapter 5 (model) and Appendix B (class index). Page slugs are chosen to be continued by the next edition.",
+  "sectionPath": "/specifications/vec/recommendation",
+  "headingNumId": "2",
+  "tableHeaders": [true, false, true],
+  "chapters": [
+    {"title": "General", "slug": "general", "pages": {
+      "Preamble": "preamble", "Objectives": "objectives", "Changes to preceding": "changes",
+      "Compatibility": "compatibility", "Document structure": "document-structure",
+      "Abbreviations": "abbreviations", "Reference": "reference"}},
+    {"title": "Exemplary business use cases", "slug": "use-cases", "pages": {
+      "UC1": "uc1-exchange-of-components-data-part-master-data",
+      "UC2": "uc2-exchange-of-connectivity-data", "UC3": "uc3-exchange-of-geometry-data",
+      "UC4": "uc4-exchange-of-wiring-harness-data", "UC5": "uc5-integrated-vehicle-network"}},
+    {"title": "Requirements on the VEC", "slug": "requirements", "pages": {
+      "Requirements in the PDM": "pdm", "Requirements addressing variance": "variance",
+      "Requirements out of the physical": "physical-harness",
+      "Additional requirements out of the component": "component-description",
+      "Additional requirements out of the geometry": "geometry-topology",
+      "Additional requirements out of the connectivity": "connectivity",
+      "Cross-sectional": "cross-sectional", "Other / technical": "technical"}},
+    {"title": "General Guidelines", "slug": "general-guidelines", "pages": {
+      "Handling of Identifiers": "identifiers", "Extension": "extension-mechanisms",
+      "Type Inheritance": "type-inheritance", "Default": "default-values",
+      "Instantiation": "instantiation", "VEC-Package": "vec-package"}},
+    {"title": "Appendix A: Glossary", "slug": "glossary", "glossary": true,
+     "frontMatter": {"numbered": false}}
+  ]
+}
