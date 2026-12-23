@@ -1,0 +1,6 @@
+{{- /*
+  Link render hook of the Word export (WordSource output format).
+  A hook of its own makes Hugo render the page content for this output format, instead of
+  reusing content rendered for another format (e.g. `backlinks`, whose hook renders no links).
+*/ -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

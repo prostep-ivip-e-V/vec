@@ -110,6 +110,11 @@ jobs:
           npm install puppeteer@24.34.0 && \
           node ./generate-pdf.js && \
           cp -r pdf/* public
+      - name: Generate Word draft of the VEC Recommendation
+        run: |
+          cd wiki && \
+          tools/recommendation-docx/build-docx.sh public \
+            public/specifications/vec/recommendation/vec-recommendation-draft.docx
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
