@@ -19,29 +19,38 @@ out_name=$(basename "$2")
 section=${SECTION:-specifications/vec/recommendation}
 site_url=${SITE_URL:-https://ecad-wiki.prostep.org}
 image=${PANDOC_IMAGE:-pandoc/core:3.6}
+source_html="$site_dir/$section/word-source.html"
 
-if [ ! -f "$site_dir/$section/word-source.html" ]; then
-  echo "error: $site_dir/$section/word-source.html not found" \
-       "(is the WordSource output enabled for the section?)" >&2
+if [ ! -f "$source_html" ]; then
+  echo "error: $source_html not found (is the WordSource output enabled for the section?)" >&2
   exit 1
 fi
 
-# pandoc runs in the site directory, so that image paths resolve against the built site.
+# Metadata of title page and footer (see `document` in the section's _index.md)
+meta() {
+  grep -oE "<meta name=\"?$1\"? content=(\"[^\"]*\"|[^ >]*)" "$source_html" \
+    | head -1 | sed -E 's/.*content=//; s/^"//; s/"$//' || true
+}
+version=$(meta version); status=$(meta status); date=$(meta date)
+
+# pandoc writes the chapters into a temporary document, styled with the template
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 if command -v pandoc >/dev/null 2>&1; then
-  run=(pandoc); tool=$tool_dir; out=$out_dir; cd "$site_dir"
+  run=(pandoc); tool=$tool_dir; tmp=$work; cd "$site_dir"
 else
   run=(docker run --rm -u "$(id -u):$(id -g)"
-       -v "$site_dir:/site:ro" -v "$tool_dir:/tool:ro" -v "$out_dir:/out" -w /site "$image")
-  tool=/tool; out=/out
+       -v "$site_dir:/site:ro" -v "$tool_dir:/tool:ro" -v "$work:/work" -w /site "$image")
+  tool=/tool; tmp=/work
 fi
 
 "${run[@]}" "$section/word-source.html" --from html --to docx \
-  --reference-doc "$tool/reference.docx" \
+  --reference-doc "$tool/template.docx" \
   --lua-filter "$tool/recommendation.lua" \
   --resource-path . \
-  --toc --toc-depth 3 -M toc-title=Contents \
   -M site-url="$site_url" -M root-path="/$section/" \
-  -o "$out/$out_name"
+  -o "$tmp/chapters.docx"
 
-python3 "$tool_dir/postprocess.py" "$out_dir/$out_name" "$tool_dir/reference.docx"
-echo "written: $out_dir/$out_name"
+# Title page, Disclaimer, Copyright, Contents, header and footer come from the template
+python3 "$tool_dir/assemble.py" "$tool_dir/template.docx" "$work/chapters.docx" "$out_dir/$out_name" \
+  "version=$version" "status=$status" "date=$date"
+echo "written: $out_dir/$out_name (version $version, $status, $date)"

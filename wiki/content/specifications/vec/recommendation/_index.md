@@ -9,13 +9,12 @@ outputs:
   - html
   - wordsource
 
-# Metadata of the Word export (title page)
+# Metadata of the Word export (title page and page footer of the template)
 document:
   title: Vehicle Electric Container (VEC)
-  subtitle: prostep ivip / VDA Recommendation PSI 21 / VDA 4968
-  edition: 4th Edition
+  version: "2.0"
   status: Working Draft
-  publishers: prostep ivip Association / VDA
+  # date: 2027-06-01   # date of the edition; default: date of the build
 
 cascade:
   specification: VEC

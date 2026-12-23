@@ -10,18 +10,27 @@ content/specifications/vec/recommendation/*.md
         │  hugo (output format WordSource)
         ▼
 public/specifications/vec/recommendation/word-source.html   plain HTML, menu order
-        │  pandoc + recommendation.lua + reference.docx (VDA template)
+        │  pandoc + recommendation.lua, styles of template.docx
         ▼
-vec-recommendation-draft.docx   (+ postprocess.py: heading numbering, table style)
+chapters.docx
+        │  assemble.py: chapters inserted into template.docx
+        ▼
+vec-recommendation-draft.docx
 ```
+
+`template.docx` is the front part of the VDA / PSI recommendation document, derived with
+`make-template.py`: title page (logos, layout), Disclaimer, Copyright, Contents, List of
+figures, and the section that defines page header and footer. Version, status and date of
+title page and footer are placeholders, filled from the `document` front matter of the
+section's `_index.md`. Contents and List of figures are Word fields; Word updates them when
+the document is opened.
 
 ## Content Structure
 
 ```text
 recommendation/
-  _index.md              landing page in the wiki (not exported); metadata of the title page
-  disclaimer.md          numbered: false
-  copyright.md           numbered: false
+  _index.md              landing page in the wiki (not exported); `document`: version,
+                         status, date for title page and footer
   scope.md               chapter (h1), headings in the page (##) become sub chapters
   publication-set.md
   terms.md
@@ -46,6 +55,8 @@ Conventions:
   the VDA heading styles; the wiki shows the structure in the sidebar.
 - **Front matter**: `numbered: false`, `annex: true`, `normative: false`,
   `wordExport: false` (page only in the wiki).
+- **Disclaimer and Copyright** are part of the template (text of the publishers), not of the
+  wiki section.
 - **Links**: links between pages of the recommendation become internal links in Word, all
   other links (model documentation, guidelines, `vec-class`) become absolute links to
   `https://ecad-wiki.prostep.org`.
@@ -59,10 +70,10 @@ Conventions:
 | `layouts/specs/list.wordsource.html`, `layouts/_partials/specs_wordsource_entries.html` | WordSource output format: the complete section as plain HTML |
 | `layouts/_markup/render-link.wordsource.html` | Link hook of the WordSource format (forces Hugo to render the content for this format) |
 | `recommendation.lua` | pandoc filter: heading levels, ids, links, images, VDA styles, annexes, informative chapters |
-| `reference.docx` | Styles, page setup, header and footer of the VDA template |
-| `make-reference.py` | Derives `reference.docx` from a VDA recommendation document |
-| `postprocess.py` | Restores the heading numbering of the template, applies the VDA table style |
-| `build-docx.sh` | Runs pandoc (local installation or container `pandoc/core`) and the post-processing |
+| `template.docx` | Front part, styles, numbering, page header and footer of the VDA document |
+| `make-template.py` | Derives `template.docx` from a VDA / PSI recommendation document |
+| `assemble.py` | Inserts the chapters into the template (relationships, images, list numbering, ids, table style, placeholders) |
+| `build-docx.sh` | Runs pandoc (local installation or container `pandoc/core`) and `assemble.py` |
 
 ## Usage
 
@@ -71,8 +82,8 @@ Conventions:
 hugo -d /tmp/site
 tools/recommendation-docx/build-docx.sh /tmp/site /tmp/vec-recommendation-draft.docx
 
-# Update the reference document from a new VDA template
-python3 tools/recommendation-docx/make-reference.py <template.docx> tools/recommendation-docx/reference.docx
+# Update the template from a new VDA / PSI recommendation document
+python3 tools/recommendation-docx/make-template.py <recommendation.docx> tools/recommendation-docx/template.docx
 ```
 
 Generated documents on GitHub:
@@ -105,4 +116,6 @@ Generated documents on GitHub:
   numbering); annexes without sub chapters work.
 - Figure captions and the list of figures are not yet mapped to the VDA `caption` style.
 - Lists use the pandoc list styles, not the VDA list styles (`Aufzählung …`).
-- The title page uses the `Title` / `Subtitle` styles of the template, not the VDA cover.
+- The template is derived from the 3rd edition layout; a new VDA template is taken over
+  with `make-template.py` (it expects the paragraphs "Version …" / "Status: …" on the title
+  page and "… / V … / <date>" in the footers).

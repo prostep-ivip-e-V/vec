@@ -19,19 +19,13 @@
 <head>
 <meta charset="utf-8">
 <title>{{ $doc.title | default .Title }}</title>
-{{- with $doc.subtitle }}
-<meta name="subtitle" content="{{ . }}">
-{{- end }}
-{{- with $doc.edition }}
-<meta name="edition" content="{{ . }}">
+{{- with $doc.version }}
+<meta name="version" content="{{ . }}">
 {{- end }}
 {{- with $doc.status }}
 <meta name="status" content="{{ . }}">
 {{- end }}
-{{- with $doc.publishers }}
-<meta name="publishers" content="{{ . }}">
-{{- end }}
-<meta name="date" content="{{ now.Format "2006-01-02" }}">
+<meta name="date" content="{{ with $doc.date }}{{ (time .).Format "January 2006" }}{{ else }}{{ now.Format "January 2006" }}{{ end }}">
 <meta name="root-path" content="{{ .RelPermalink }}">
 </head>
 <body>

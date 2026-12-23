@@ -14,7 +14,8 @@ What the filter does:
   - resolves image paths against the built site (pandoc `--resource-path`),
   - applies the VDA paragraph styles; heading numbers come from the heading styles of the
     reference document (Word numbering), not from this filter,
-  - formats unnumbered chapters, annexes and informative chapters.
+  - formats unnumbered chapters, annexes and informative chapters,
+  - removes the title block (the title page is part of the Word template).
 
 Metadata (pandoc -M):
   site-url        e.g. https://ecad-wiki.prostep.org (no trailing slash)
@@ -163,14 +164,9 @@ function Pandoc(doc)
     end
   end
 
-  -- Title page: edition and status below the subtitle.
-  local subtitle = meta_string(doc.meta, "subtitle", "")
-  local edition = meta_string(doc.meta, "edition", "")
-  local status = meta_string(doc.meta, "status", "")
-  local parts = {}
-  for _, p in ipairs({subtitle, edition, status}) do if p ~= "" then table.insert(parts, p) end end
-  doc.meta.subtitle = pandoc.MetaInlines(pandoc.Inlines(table.concat(parts, " – ")))
-  if doc.meta.publishers then doc.meta.author = doc.meta.publishers end
+  -- Title page, version, status and date come from the Word template (assemble.py):
+  -- no title block from pandoc.
+  for _, key in ipairs({"title", "subtitle", "author", "date"}) do doc.meta[key] = nil end
 
   doc.blocks = blocks
   return doc
