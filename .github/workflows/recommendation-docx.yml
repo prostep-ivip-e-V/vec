@@ -3,7 +3,9 @@
 # - Pull requests that change the recommendation: the document is attached to the workflow
 #   run as artifact "vec-recommendation-docx" (kept for 90 days).
 # - Tags `recommendation/*` (a state submitted to the publication process): the document is
-#   attached to a GitHub pre-release of the tag (permanent).
+#   attached to a draft release of the tag (permanent, only visible to users with write
+#   access to the repository). Do not publish it: the document is internal, the official
+#   source is the publication by prostep ivip / VDA.
 # - Manual run (Actions tab, any branch): artifact as for pull requests.
 name: VEC Recommendation (Word)
 
@@ -90,6 +92,6 @@ jobs:
           TAG: ${{ github.ref_name }}
           FILE: ${{ runner.temp }}/out/${{ steps.name.outputs.file }}
         run: |
-          gh release create "$TAG" "$FILE" --prerelease --verify-tag \
+          gh release create "$TAG" "$FILE" --draft --verify-tag \
             --title "VEC Recommendation ${TAG#recommendation/}" \
-            --notes "Word document of the VEC Recommendation generated from tag $TAG."
+            --notes "Internal working document. Word document of the VEC Recommendation generated from tag $TAG."

@@ -2,8 +2,13 @@
 
 The VEC Recommendation (PSI 21 / VDA 4968) is written as a section of the ECAD-WIKI
 (`content/specifications/vec/recommendation`). The Word document for the official
-publication process is generated from the same pages. The wiki is the single source; the
-Word document is never edited for content.
+publication process is generated from the same pages. For the working groups these pages are
+the single source; the Word document is never edited for content.
+
+For users of the standard, the section on `main` is a reprint of the latest **published**
+recommendation (see its landing page `_index.md`); in case of doubt the official publication is
+authoritative. The next version is developed on a branch and only merged after its publication.
+The generated Word documents are internal and not linked or published in the wiki.
 
 ```text
 content/specifications/vec/recommendation/*.md
@@ -105,8 +110,7 @@ Generated documents on GitHub:
 | Trigger | Where to download |
 |---|---|
 | Pull request changing the recommendation | Workflow run "VEC Recommendation (Word)" of the PR → artifact `vec-recommendation-docx` (90 days) |
-| Tag `recommendation/*` | Pre-release of the tag (permanent) |
-| Merge to `main` | ECAD-WIKI: `specifications/vec/recommendation/vec-recommendation-draft.docx` |
+| Tag `recommendation/*` | Draft release of the tag (permanent, only visible with write access to the repository; do not publish it) |
 
 ## Publication Process
 
@@ -117,12 +121,11 @@ Generated documents on GitHub:
    to prostep ivip / VDA for the comment phase.
 3. **Comments** are resolved in the wiki pages (pull requests referencing the comments), not
    in the Word document. A new draft is generated from the next tag.
-4. **Publication**: the final tag is the published edition; then the pull request is merged. The editorial work of the
-   publishers (layout, cover, final PDF) happens on the generated document. Editorial changes
-   to the wording are transferred back to the wiki pages, so that the next edition starts
-   from the published text.
-5. **After publication** the wiki section continues as the working draft of the next
-   edition; the landing page links the published edition (PDF).
+4. **Editorial work** of the publishers (layout, cover, final PDF) happens on the generated
+   document. Editorial changes to the wording are transferred back to the wiki pages.
+5. **Publication**: after prostep ivip / VDA have published the recommendation, the landing page
+   is updated (version, date, link to the official publication), the final state is tagged and
+   the pull request is merged. The wiki section is then the reprint of the new version.
 
 ## Known Limitations
 
