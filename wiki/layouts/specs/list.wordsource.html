@@ -1,0 +1,34 @@
+{{- /*
+  Word export source of a specs section (e.g. the VEC Recommendation).
+
+  Plain HTML without site chrome, read by pandoc (see wiki/tools/recommendation-docx).
+  Enabled per section with `outputs: [html, wordsource]` in the section's _index.md.
+
+  - The order of the chapters is the order of the section's menu (the same order as in the
+    sidebar and in the printable version).
+  - Each menu entry becomes a heading on its menu depth (h1 = chapter) followed by the page
+    content in a <div class="page-content">. The pandoc filter shifts the headings inside the
+    page content below the page heading and numbers all headings.
+  - The section's own page (_index.md) is the wiki landing page and is not exported.
+*/ -}}
+{{- $root := . -}}
+{{- $menu_name := partial "functions/specs_menu_name" . -}}
+{{- $doc := .Params.document | default dict -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default "en" }}">
+<head>
+<meta charset="utf-8">
+<title>{{ $doc.title | default .Title }}</title>
+{{- with $doc.version }}
+<meta name="version" content="{{ . }}">
+{{- end }}
+{{- with $doc.status }}
+<meta name="status" content="{{ . }}">
+{{- end }}
+<meta name="date" content="{{ with $doc.date }}{{ (time .).Format "January 2006" }}{{ else }}{{ now.Format "January 2006" }}{{ end }}">
+<meta name="root-path" content="{{ .RelPermalink }}">
+</head>
+<body>
+{{ partial "specs_wordsource_entries.html" (dict "entries" (index site.Menus $menu_name).ByWeight "level" 1 "root" $root) }}
+</body>
+</html>

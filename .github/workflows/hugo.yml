@@ -67,6 +67,8 @@ jobs:
           && hugo \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Remove internal files (source of the Word export)
+        run: find wiki/public -name word-source.html -delete
       - name: Build search index (Pagefind)
         run: |
           cd wiki \

@@ -86,6 +86,14 @@ outputFormats:
     mediaType: "text/html"
     baseName: "printable"
     isHTML: true
+  # Plain, unstyled HTML of a complete specs section (e.g. the VEC Recommendation), the
+  # input for the Word export with pandoc (see wiki/tools/recommendation-docx).
+  WordSource:
+    mediaType: "text/html"
+    baseName: "word-source"
+    isHTML: true
+    notAlternative: true
+    permalinkable: false
   redirects:
     baseName: _redirects
     isPlainText: true

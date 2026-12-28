@@ -1,0 +1,35 @@
+{{- /*
+  Recursive part of the Word export source (see specs/list.wordsource.html).
+
+  Input: dict
+    entries: menu entries of one level
+    level:   heading level of these entries (1 = chapter)
+    root:    the section page that is exported (excluded from the output)
+
+  Front matter of the exported pages:
+    numbered: false   heading without chapter number (e.g. disclaimer, foreword)
+    annex: true       chapter is an annex (Annex A, B, ...); only on chapter level
+    normative: false  chapter is informative; the export adds a note below the heading
+    wordExport: false page is shown in the wiki only
+*/ -}}
+{{- $level := .level -}}
+{{- $root := .root -}}
+{{- range .entries -}}
+{{- with .Page -}}
+{{- if and (not (.Eq $root)) (ne .Params.wordExport false) -}}
+{{- $id := printf "rec-%s" (strings.TrimSuffix "/" (strings.TrimPrefix $root.RelPermalink .RelPermalink) | replaceRE "/" "-") -}}
+{{- $classes := slice -}}
+{{- if eq .Params.numbered false }}{{ $classes = $classes | append "unnumbered" }}{{ end -}}
+{{- if .Params.annex }}{{ $classes = $classes | append "annex" }}{{ end -}}
+{{- if eq .Params.normative false }}{{ $classes = $classes | append "informative" }}{{ end -}}
+{{- $h := math.Min $level 6 }}
+{{ printf "<h%d id=%q class=%q>" (int $h) $id (delimit $classes " ") | safeHTML }}{{ .Title }}{{ printf "</h%d>" (int $h) | safeHTML }}
+<div class="page-content" data-level="{{ $level }}" data-page-id="{{ $id }}" data-path="{{ .RelPermalink }}">
+{{ .Content }}
+</div>
+{{- end -}}
+{{- end -}}
+{{- if .HasChildren }}
+{{ partial "specs_wordsource_entries.html" (dict "entries" .Children "level" (add $level 1) "root" $root) }}
+{{- end -}}
+{{- end -}}
