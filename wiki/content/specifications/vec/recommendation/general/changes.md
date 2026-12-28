@@ -2,7 +2,7 @@
 title: "Changes to preceding versions"
 type: specs
 menu: {vec-recommendation: {parent: general, weight: 30}}
-weight: 103
+weight: 153
 ---
 
 Between this Version (1.2) and the direct predecessor (Version 1.1) over 190 individual issues have been addressed. The following section lists the main subjects that have been changed, improved or added. A complete and detailed change history is available in the ECAD Wiki and in the issue tracking system.

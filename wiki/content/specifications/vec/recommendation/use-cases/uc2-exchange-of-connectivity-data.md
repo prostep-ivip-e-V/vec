@@ -2,7 +2,7 @@
 title: "UC2: Exchange of connectivity data"
 type: specs
 menu: {vec-recommendation: {parent: use-cases, weight: 20}}
-weight: 202
+weight: 502
 ---
 
 The VEC data format specification must have a scalable concept for the exchange of (normally configuration based) connectivity data in the context of the car electric system. This includes at least the following sub use cases which can appear separately or in any combination:

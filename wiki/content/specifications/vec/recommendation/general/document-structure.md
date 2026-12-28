@@ -2,7 +2,7 @@
 title: "Document structure"
 type: specs
 menu: {vec-recommendation: {parent: general, weight: 50}}
-weight: 105
+weight: 155
 ---
 
 Chapter [2]({{< relref "/specifications/vec/recommendation/use-cases" >}}) describes some exemplary use cases for the application of the VEC data format.

@@ -2,7 +2,7 @@
 title: "Reference"
 type: specs
 menu: {vec-recommendation: {parent: general, weight: 70}}
-weight: 107
+weight: 157
 ---
 
 Further information about this recommendation and related documents and specifications (e.g. the VEC.xsd) are available from

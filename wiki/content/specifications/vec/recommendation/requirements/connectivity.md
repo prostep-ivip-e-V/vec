@@ -2,7 +2,7 @@
 title: "Additional requirements out of the connectivity perspective"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 60}}
-weight: 306
+weight: 706
 ---
 
 ## Abstraction layers

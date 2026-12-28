@@ -2,7 +2,7 @@
 title: "UC3: Exchange of geometry data"
 type: specs
 menu: {vec-recommendation: {parent: use-cases, weight: 30}}
-weight: 203
+weight: 503
 ---
 
 The VEC data format specification must have a scalable concept for the exchange of (normally configuration based) geometry data in the context of the car electric system. This includes at least the following sub use cases which can appear separately or in any combination:

@@ -2,7 +2,7 @@
 title: "Additional requirements out of the geometry/topology perspective"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 50}}
-weight: 305
+weight: 705
 ---
 
 ## Topology

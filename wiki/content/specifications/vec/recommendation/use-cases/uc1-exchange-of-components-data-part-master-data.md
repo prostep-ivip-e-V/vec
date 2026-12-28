@@ -2,7 +2,7 @@
 title: "UC1: Exchange of components data (part master data)"
 type: specs
 menu: {vec-recommendation: {parent: use-cases, weight: 10}}
-weight: 201
+weight: 501
 ---
 
 The VEC data format specification must have a scalable concept for the exchange of part master data. This includes at least the following sub use cases which can appear separately or in any combination:

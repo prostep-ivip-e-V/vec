@@ -2,7 +2,7 @@
 title: "Requirements in the PDM context / addressing PDM data"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 10}}
-weight: 301
+weight: 701
 ---
 
 ## Project reference

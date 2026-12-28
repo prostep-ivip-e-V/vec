@@ -2,7 +2,7 @@
 title: "Requirements out of the physical harness perspective"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 30}}
-weight: 303
+weight: 703
 ---
 
 Out of the KBL-perspective, the VEC data format specification must enable the description of all data that a manufacturer needs to plan the wiring harness production. This includes the description of single wiring harnesses as well as so called 150%-harness descriptions that may be furthermore structured in several potentially overlapping modules.

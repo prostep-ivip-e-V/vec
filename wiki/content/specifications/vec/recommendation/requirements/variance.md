@@ -2,7 +2,7 @@
 title: "Requirements addressing variance information"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 20}}
-weight: 302
+weight: 702
 ---
 
 A multi-variant system/product is often described by a set of variant-free (non-variant) building blocks and a set of rules that defines under which conditions these building blocks are contained in a manufactured product. Such a specification is often referred to as a 150%-definition, because it contains more features than any actually manufactured product. The VEC data format shall contain concepts to support this approach in an appropriate way.

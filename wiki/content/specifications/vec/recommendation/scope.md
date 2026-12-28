@@ -1,8 +1,8 @@
 ---
 title: "Objectives of the recommendation"
 type: specs
-menu: {vec-recommendation: {parent: general, weight: 20}}
-weight: 102
+menu: {vec-recommendation: {identifier: scope, weight: 100}}
+weight: 100
 ---
 
 This Recommendation contains the specification of the VEC data format with the objective to

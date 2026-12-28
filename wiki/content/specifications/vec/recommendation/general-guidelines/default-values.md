@@ -2,7 +2,7 @@
 title: "Default- and Missing-Value Handling"
 type: specs
 menu: {vec-recommendation: {parent: general-guidelines, weight: 40}}
-weight: 404
+weight: 854
 ---
 
 For various reasons, there may be attributes of entities where no value can be exported, or a special semantics is required. The cases are:

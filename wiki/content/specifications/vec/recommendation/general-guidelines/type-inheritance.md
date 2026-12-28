@@ -2,7 +2,7 @@
 title: "Type Inheritance"
 type: specs
 menu: {vec-recommendation: {parent: general-guidelines, weight: 30}}
-weight: 403
+weight: 853
 ---
 
 The VEC uses an object-oriented class and inheritance concept. The following clarifications apply to its use:

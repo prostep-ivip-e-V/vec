@@ -2,7 +2,7 @@
 title: "Other / technical requirements"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 80}}
-weight: 308
+weight: 708
 ---
 
 ## Data format

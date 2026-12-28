@@ -2,7 +2,7 @@
 title: "Extension Mechanisms"
 type: specs
 menu: {vec-recommendation: {parent: general-guidelines, weight: 20}}
-weight: 402
+weight: 852
 ---
 
 If the well-defined data structures and fields are not sufficient for the specific needs of a process or a tool, the VEC provides powerful extension mechanisms. Namely the extension mechanisms are custom properties and open enumerations (see the corresponding chapters in the model description).

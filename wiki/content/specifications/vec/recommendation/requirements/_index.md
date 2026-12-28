@@ -1,8 +1,8 @@
 ---
 title: "Requirements on the VEC"
 type: specs
-menu: {vec-recommendation: {identifier: requirements, weight: 300}}
-weight: 300
+menu: {vec-recommendation: {identifier: requirements, weight: 700}}
+weight: 700
 ---
 
 This chapter summarises the requirements for the VEC data format.

@@ -2,7 +2,7 @@
 title: "Compatibility to preceding versions"
 type: specs
 menu: {vec-recommendation: {parent: general, weight: 40}}
-weight: 104
+weight: 154
 ---
 
 Version 1.2 is an extension of version 1.1. Model changes and extensions are guided by the fundamental principle of keeping already implemented concepts downward compatible as far as possible. However, this was not possible in all cases.

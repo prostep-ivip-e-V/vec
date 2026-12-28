@@ -2,7 +2,7 @@
 title: "Additional requirements out of the component description perspective"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 40}}
-weight: 304
+weight: 704
 ---
 
 ## Usage Nodes

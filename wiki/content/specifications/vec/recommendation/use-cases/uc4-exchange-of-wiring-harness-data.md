@@ -2,7 +2,7 @@
 title: "UC4: Exchange of wiring harness data"
 type: specs
 menu: {vec-recommendation: {parent: use-cases, weight: 40}}
-weight: 204
+weight: 504
 ---
 
 The VEC data format specification must have a scalable concept for the exchange of (normally configuration dependent) wiring harness data. This includes

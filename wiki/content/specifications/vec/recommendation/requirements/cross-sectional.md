@@ -2,7 +2,7 @@
 title: "Cross-sectional requirements"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 70}}
-weight: 307
+weight: 707
 ---
 
 ## Process specific information

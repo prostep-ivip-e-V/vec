@@ -2,8 +2,8 @@
 title: "Appendix A: Glossary"
 type: specs
 numbered: false
-menu: {vec-recommendation: {identifier: glossary, weight: 500}}
-weight: 500
+menu: {vec-recommendation: {identifier: terms, weight: 300}}
+weight: 300
 ---
 
 ECAD

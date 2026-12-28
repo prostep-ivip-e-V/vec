@@ -2,7 +2,7 @@
 title: "UC5: Exchange of an integrated model of a complete vehicle network"
 type: specs
 menu: {vec-recommendation: {parent: use-cases, weight: 50}}
-weight: 205
+weight: 505
 ---
 
 The VEC data format specification must offer a concept for the data exchange of the above-mentioned use cases in an integrated way. This includes traceability links between the different sections of the model.

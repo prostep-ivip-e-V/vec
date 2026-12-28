@@ -2,7 +2,7 @@
 title: "Handling of Identifiers"
 type: specs
 menu: {vec-recommendation: {parent: general-guidelines, weight: 10}}
-weight: 401
+weight: 851
 ---
 
 The VEC and its XML Schema offer different concepts for the identification of model elements addressing certain requirements and those shall be used accordingly.

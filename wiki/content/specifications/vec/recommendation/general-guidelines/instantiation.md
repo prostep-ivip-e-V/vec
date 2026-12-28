@@ -2,7 +2,7 @@
 title: "Instantiation of Model Structures"
 type: specs
 menu: {vec-recommendation: {parent: general-guidelines, weight: 50}}
-weight: 405
+weight: 855
 ---
 
 There are various locations in the VEC model where structures / patterns are defined and used / instantiated somewhere else (e.g. a connector with its slots and cavities). In most cases, the elements in the definition of a structure have corresponding elements in the instancing (e.g. ConnectorHousingSpecification  ConnectorHousingRole, Slot  SlotReference & Cavity  CavityReference).

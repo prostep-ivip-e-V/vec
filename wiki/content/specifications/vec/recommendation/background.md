@@ -1,8 +1,8 @@
 ---
 title: "Preamble"
 type: specs
-menu: {vec-recommendation: {parent: general, weight: 10}}
-weight: 101
+menu: {vec-recommendation: {identifier: background, weight: 400}}
+weight: 400
 ---
 
 The complexity of today's vehicle electrical systems is constantly growing. A vast variety of options is on the market. Firmly organized and integrated cross-company development processes are essential, combined with powerful, integrated IT infrastructures to support all cross stakeholders.
