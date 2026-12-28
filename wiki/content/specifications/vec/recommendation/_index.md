@@ -33,6 +33,7 @@ links:
 cascade:
   specification: VEC
   documentType: Recommendation
+  date: 2020-06-01   # publication of the recommendation, for pages without own date
   # Page footer: terms of the recommendation instead of the CC license of the ECAD-WIKI
   copyright:
     notice: "© prostep ivip Association / VDA. All rights reserved. This VDA/PSI Recommendation may be duplicated and distributed unchanged. It is not permitted to change or edit it."
