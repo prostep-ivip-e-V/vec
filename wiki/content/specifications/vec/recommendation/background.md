@@ -1,5 +1,6 @@
 ---
-title: "Preamble"
+title: "Background"
+normative: false
 type: specs
 menu: {vec-recommendation: {identifier: background, weight: 400}}
 weight: 400
@@ -14,3 +15,11 @@ However, supporting the whole electric development processes and providing an in
 The VEC data format specification harmonizes and integrates the already existing solutions with the newly gathered requirements. The VEC data format specification addresses a significantly extended amount of use cases, focussing not only on one single wiring harness but on an electric system as a whole. The VEC data format specification supports a great variety of data exchange use cases all along the electric system development process.
 
 The definition of the VEC was done with a focus on the requirements of the automotive industry. However, it is not restricted to this domain and it is expected that the VEC specification is applicable in aerospace industry and others as well.
+
+## Relation to other Standards
+
+The Harness Description List (KBL, PSI 19 / VDA 4964) is the predecessor of the VEC for the description of wiring harnesses.
+
+{{% callout note %}}
+**Open (#1056):** relation to ISO 10303 (AP242), DIN 72036, Asset Administration Shell and OPC UA.
+{{% /callout %}}

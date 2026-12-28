@@ -1,10 +1,23 @@
 ---
-title: "Appendix A: Glossary"
+title: "Terms, Definitions and Abbreviations"
 type: specs
-numbered: false
 menu: {vec-recommendation: {identifier: terms, weight: 300}}
 weight: 300
 ---
+
+## Terms and Definitions
+
+Item
+: In the context of this recommendation an item is either a part or a document.
+
+150% definition
+: Description of a multi-variant product by a set of variant-free building blocks and a set of rules that define under which conditions these building blocks are contained in a manufactured product.
+
+{{% callout note %}}
+**Open (#1056):** definitions of further domain terms, e.g. part, part version, document, occurrence, usage, module, harness configuration set, topology.
+{{% /callout %}}
+
+## Abbreviations
 
 ECAD
 : electronic computer aided design
@@ -17,9 +30,6 @@ GEO
 
 IDC
 : insulation displacement connector
-
-Item
-: In the context of this recommendation an item is either a part or a document.
 
 KBL
 : harness description list (“Kabelbaumliste”). A data format specification for the description of wiring harness data.
