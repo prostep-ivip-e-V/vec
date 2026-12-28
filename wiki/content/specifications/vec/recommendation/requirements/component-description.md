@@ -1,5 +1,5 @@
 ---
-title: "Additional requirements out of the component description perspective"
+title: "Component Description"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 40}}
 weight: 704
@@ -7,56 +7,48 @@ weight: 704
 
 ## Usage Nodes
 
-The VEC must provide a concept to support usage nodes. Usage nodes are a representation of an abstract position in a vehicle, independent from the concrete perspective (physical harness, topology/geometry, or connectivity). Usage nodes are used to provide a consistent naming over different electrical systems and different development branches.
+The VEC shall provide a concept for usage nodes. A usage node represents an abstract position in a vehicle, independent of the concrete perspective (physical harness, topology / geometry, or connectivity). It allows a consistent naming across different electrical systems and different development branches.
 
-## Supporting the selection of terminals and related parts
+*Use cases: [UC5]({{< relref "/specifications/vec/recommendation/use-cases/uc5-integrated-vehicle-network" >}})*
 
-In many companies, the selection process of concrete terminals, cavity seals and cavity plugs is done automatically on the basis of an abstract contacting specification and a components library. Against this background, the VEC data format specification must enable the description of all data those component libraries typically contain. At least, the following information must be able to be described:
+## Technical Properties
 
-- Existing compatibility between cavity and terminal
-- Existing compatibility between cavity and cavity plug
-- Existing compatibility between cavity and wire (type)
-- Existing compatibility between terminal and wire (regarding core and insulation)
-- Classification of a terminal as multi crimp able
-- Material information of terminals (basic material, plating material of terminal reception and wire reception)
-- Compatibility of a cavity seal in dependency of cavity, terminal and wire
-- The suited contacting method (crimp, weld, …)
+The VEC shall allow the description of the technical properties a designer needs to find and choose a part. It shall be possible to state the conditions under which the value of a property is valid.
 
-Note: The VEC data format specification must enable compatibility relationships to be explicitly defined (alternatively by instances-based or grouping-type-based compatibility statements) as well as implicitly by type specific (cavity, terminal, …) attributes and its values.
+Examples:
 
-## Design relevant attributes
+- Permitted ranges for temperature, voltage or current, e.g. the current range of a terminal in dependency of the nominal voltage and the core cross section area
+- Robustness against environmental influences, e.g. water, oil or petrol
+- Mechanical and geometrical properties, e.g. the minimum bend radius of a wire or the pull-out force of a terminal
+- Materials, e.g. of an insulation
 
-In many companies, the part descriptions within component libraries contain some technical detail information that are relevant for a designer when he has to search and chose a dedicated part with dedicated technical properties. Against this background, the VEC data format specification must enable the description of the most common technical properties that are typically needed for this purpose.
+These properties are in addition to the general part information, see [Part descriptions]({{< relref "/specifications/vec/recommendation/requirements/physical-harness#part-descriptions" >}}) and [Requirements in the PDM context]({{< relref "/specifications/vec/recommendation/requirements/pdm" >}}).
 
-Below, a few examples of such properties are listed. The list contains only properties in addition to the chapters [Requirements in the PDM context / addressing PDM data]({{< relref "/specifications/vec/recommendation/requirements/pdm" >}}), [Part descriptions]({{< relref "/specifications/vec/recommendation/requirements/physical-harness#part-descriptions" >}}) and [Usage Nodes]({{< relref "/specifications/vec/recommendation/requirements/component-description#usage-nodes" >}}).
+*Use cases: [UC1.1]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc11-exchange-of-components-data-part-master-data-with-focus-on-their-technical-features" >}})*
 
-- All parts concerning
-   - The robustness against water, oil, petrol, …
-   - The permitted temperature range
-- In case of wires respectively cores
-   - The minimum bend radius
-   - The permitted voltage range
-   - The insulation material and thickness
-- In case of terminals
-   - The gender
-   - The pull-out force
-   - The permitted current range information in dependency of nominal voltage and core cross section area
+## Classification of Parts
 
-## Parts classification
+The VEC shall provide a classification of parts that allows the description of technical properties specific to a type of part. A part shall be able to belong to more than one class.
 
-The VEC data format specification must have a dedicated parts classification concept which allows a parts type specific description of technical properties. Unlike the KBL the VEC data format specification shall allow parts to be member of more than just one parts classification.
+The classification shall cover all types of components of a vehicle electrical system. Examples are connector housings, terminals, wires, wire protections, seals, fixings, grommets and E/E components.
 
-Afterwards, some examples of parts are listed that must be considered by the VEC parts classification concept.
+*Use cases: [UC1.1]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc11-exchange-of-components-data-part-master-data-with-focus-on-their-technical-features" >}}), [UC1.4]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc14-exchange-of-components-data-part-master-data-as-far-as-needed-for-the-understanding-of-a-wiring-harness-description" >}})*
 
-- Connector housings: female / male and mixed housings, pin connector sockets
-- Terminals:  female and male pluggable terminals, ring terminals, battery terminals, coaxial terminals, contact bridges, bifurcated contacts, optical fibre contact, end-to-end connectors (core separating), Insulation displacement connectors (non-core separating), comb connector
-- Wires: single core wires, multi core wires (regarding possible twisting and shielding)
-- Wire protections: tapes, sleeves and tubes, fittings
-- Seals: cavity seals, cavity plugs, and sealing mats
-- Fixings: clips and cable ties
-- Grommets: bend protection sleeves, rubber grommets
-- E/E-Components: ECUs, sensors, relays, antennas, batteries, fuses, and component boxes
+## Compatibility and Selection of Parts
 
-## Description of OEM-parts interrelated with its components supplier(s) and manufacturer(s)
+The VEC shall allow the description of the data that is required to select terminals, cavity seals and cavity plugs automatically, on the basis of an abstract contacting specification and a component library. This includes
 
-The VEC data format specification must allow the description of OEM parts interrelated with its components supplier(s) and manufacturer(s). For this, it must be possible to describe a mapping of the relevant part numbers. However, for some special cases, the VEC data format specification must allow the definition of mappings that consider further details as well.
+- the compatibility of a cavity with terminals, cavity plugs and wires,
+- the compatibility of a terminal with wires, regarding core and insulation,
+- the compatibility of a combination of parts, e.g. of a cavity seal with a cavity, a terminal and a wire,
+- the properties of a part that are relevant for the selection, e.g. the materials of a terminal, the suited contacting method or the suitability for multi crimps.
+
+It shall be possible to define compatibility explicitly, for individual parts or for groups of parts, as well as implicitly by the values of type specific properties.
+
+*Use cases: [UC1.3]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc13-exchange-of-components-data-part-master-data-with-focus-on-relational-data" >}})*
+
+## Parts of Different Companies
+
+The VEC shall allow the description of the relationship between a part of an OEM and the corresponding parts of its suppliers and manufacturers. This includes at least the mapping of the part numbers. For special cases, it shall be possible to add further details to the mapping.
+
+*Use cases: [UC1.2]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc12-exchange-of-components-data-part-master-data-with-focus-on-meta-data" >}})*
