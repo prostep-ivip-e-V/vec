@@ -28,7 +28,7 @@ Note: The VEC data format specification must enable compatibility relationships 
 
 In many companies, the part descriptions within component libraries contain some technical detail information that are relevant for a designer when he has to search and chose a dedicated part with dedicated technical properties. Against this background, the VEC data format specification must enable the description of the most common technical properties that are typically needed for this purpose.
 
-Below, a few examples of such properties are listed. The list contains only properties in addition to the chapters [3.1]({{< relref "/specifications/vec/recommendation/requirements/pdm" >}}), [3.3.1]({{< relref "/specifications/vec/recommendation/requirements/physical-harness#part-descriptions" >}}) and [3.4.1]({{< relref "/specifications/vec/recommendation/requirements/component-description#usage-nodes" >}}).
+Below, a few examples of such properties are listed. The list contains only properties in addition to the chapters [Requirements in the PDM context / addressing PDM data]({{< relref "/specifications/vec/recommendation/requirements/pdm" >}}), [Part descriptions]({{< relref "/specifications/vec/recommendation/requirements/physical-harness#part-descriptions" >}}) and [Usage Nodes]({{< relref "/specifications/vec/recommendation/requirements/component-description#usage-nodes" >}}).
 
 - All parts concerning
    - The robustness against water, oil, petrol, …

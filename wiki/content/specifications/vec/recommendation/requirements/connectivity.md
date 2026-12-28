@@ -29,7 +29,7 @@ The following information must be able to be described:
 
 - Component nodes: representatives for elements in the electric system, e.g. actuators, sensors, ECUs and in comparison, with network nodes additionally inliners and splices. Furthermore, there must be a concept for the rough description of the internal architecture of a component node.
 - Component ports: representatives for the pins of the component node
-- Connections: representative of a connectivity between the related component ports out of the perspective of a single core wire connection. Connections shall not make any assumptions about the topological representation. On the basis of connections, it must be possible to define connection groups and routing definitions (see chapter [3.3.7]({{< relref "/specifications/vec/recommendation/requirements/physical-harness#topology-and-routing" >}})).
+- Connections: representative of a connectivity between the related component ports out of the perspective of a single core wire connection. Connections shall not make any assumptions about the topological representation. On the basis of connections, it must be possible to define connection groups and routing definitions (see chapter [Topology and Routing]({{< relref "/specifications/vec/recommendation/requirements/physical-harness#topology-and-routing" >}})).
 
 ## Wiring
 
@@ -41,16 +41,16 @@ Behind this background, the VEC wiring concept must enable the definition of all
 - Connector housings: e.g. number of slots and cavities
 - Terminals: e.g. special pin properties, definition of co-axial terminals
 - Wires: e.g. core cross section area, insulation thickness, colour
-- Contacting: e.g. the type of contacting, see chapter [3.6.5]({{< relref "/specifications/vec/recommendation/requirements/connectivity#contacting" >}})
-- Cavity mounting: the assignment of terminals to cavities, see chapter [3.6.6]({{< relref "/specifications/vec/recommendation/requirements/connectivity#cavity-mounting" >}})
-- Mating: the relationship between pin and contrary pin, see chapter [3.6.7]({{< relref "/specifications/vec/recommendation/requirements/connectivity#mating" >}})
+- Contacting: e.g. the type of contacting, see chapter [Contacting]({{< relref "/specifications/vec/recommendation/requirements/connectivity#contacting" >}})
+- Cavity mounting: the assignment of terminals to cavities, see chapter [Cavity Mounting]({{< relref "/specifications/vec/recommendation/requirements/connectivity#cavity-mounting" >}})
+- Mating: the relationship between pin and contrary pin, see chapter [Mating]({{< relref "/specifications/vec/recommendation/requirements/connectivity#mating" >}})
 
 ## Contacting
 
 The VEC data format specification must have a concept that considers the following types of contacting
 
-- Simple contact: assignment of a terminal (wire reception) to one wire end, in case of pluggable terminals mostly in combination with a cavity mounting definition (see chapter [3.6.6]({{< relref "/specifications/vec/recommendation/requirements/connectivity#cavity-mounting" >}}))
-- Multi contact: assignment of a terminal (wire reception) to more than one wire ends, in case of pluggable terminals mostly in combination with a cavity mounting definition (see chapter [3.6.6]({{< relref "/specifications/vec/recommendation/requirements/connectivity#cavity-mounting" >}}))
+- Simple contact: assignment of a terminal (wire reception) to one wire end, in case of pluggable terminals mostly in combination with a cavity mounting definition (see chapter [Cavity Mounting]({{< relref "/specifications/vec/recommendation/requirements/connectivity#cavity-mounting" >}}))
+- Multi contact: assignment of a terminal (wire reception) to more than one wire ends, in case of pluggable terminals mostly in combination with a cavity mounting definition (see chapter [Cavity Mounting]({{< relref "/specifications/vec/recommendation/requirements/connectivity#cavity-mounting" >}}))
 - Open wire end: definition of no contacting
 - Inliner: a special disconnection point between two or more wiring harnesses.
 - IDC (insulation displacement connector): connection between two or more EE components that is realised by one physical wire
@@ -64,7 +64,7 @@ The VEC data format specification must have a cavity mounting concept in order t
 - Contact bridge: Assignment of a terminal (terminal reception) to more than one cavity
 - Plug-in bridge: Assignment of a terminal (terminal reception) to more than one cavity that is itself not connected to a wire.
 - Line bridge: Two terminals that are each assigned to one cavity and at the same time are interconnected by a short wire.
-- No cavity mounting: e.g. in case of a pluggable terminal that is directly connected with its counterpart terminal (see chapter [3.6.7]({{< relref "/specifications/vec/recommendation/requirements/connectivity#mating" >}})).
+- No cavity mounting: e.g. in case of a pluggable terminal that is directly connected with its counterpart terminal (see chapter [Mating]({{< relref "/specifications/vec/recommendation/requirements/connectivity#mating" >}})).
 
 ## Mating
 
