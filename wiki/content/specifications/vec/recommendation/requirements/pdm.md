@@ -1,83 +1,80 @@
 ---
-title: "Requirements in the PDM context / addressing PDM data"
+title: "PDM Information"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 10}}
 weight: 701
 ---
 
-## Project reference
+In the context of this Recommendation, an item is either a part or a document. Requirements on items apply to both.
 
-Each part / part version description (not part instance description) must be able to express a project reference respectively a special model series reference. The reference is meant to specify the project respectively the model series for which the part has been / is going to be developed.
+## Project Reference
+
+The VEC shall allow a reference from a part version to a project or a model series. The reference states for which project or model series the part has been or is going to be developed.
+
+*Use cases: [UC1.2]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc12-exchange-of-components-data-part-master-data-with-focus-on-meta-data" >}})*
 
 ## Part Usage Constraints
 
-Each part / part version description must be able to optionally express one or more dedicated constraints about the permitted usage of that part. These constraints are meant to be independent of approval information and can address the following aspects
+The VEC shall allow the definition of constraints on the permitted usage of a part version. The constraints are optional and independent of the approval information. They can address
 
-- Vehicle
-   - Vehicle project / model series (CarClassificationLevel2)
-   - Vehicle derivative (CarClassificationLevel3)
-   - Vehicle model (CarClassificationLevel4)
-- Technical Equipment (by option code, e.g. country code, for special-purpose vehicles)
-- Time constraints
-   - Absolute time constraints
-   - Constraints addressing the construction phase / model year
-   - Constraints addressing the serial number
-- Point of use in the context of the electric system
+- the vehicle, e.g. the project or model series, the derivative or the model,
+- the technical equipment, e.g. by option codes,
+- the time, either absolute or related to a construction phase, a model year or serial numbers,
+- the point of use in the electric system.
 
-## Approval information (stating a general permission for use)
+*Use cases: [UC1.2]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc12-exchange-of-components-data-part-master-data-with-focus-on-meta-data" >}})*
 
-For each item / item version (item: part or document), the VEC data format specification must have a concept to optionally express the status of approval. The following values are cross-company agreed:
+## Approval Information
 
-- NotYetApproved
-- Approved
-- Withdrawn
+The VEC shall allow the description of the approval status of an item version. The status values "not yet approved", "approved" and "withdrawn" are agreed across companies. It shall be possible to use additional company specific values.
 
-Beyond that, the VEC data format specification must have a concept to cope with company specific values concerning the approval level. Finally, the VEC data format specification must have a concept to express further details of a certain approval
+It shall be possible to describe the details of an approval: its identification, the person who approved the item (name, company and department) and the date.
 
-- A certain identification
-- The person (name, company and department) who approved the part
-- The date of approval
+*Use cases: [UC1.2]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc12-exchange-of-components-data-part-master-data-with-focus-on-meta-data" >}})*
 
-## Change history
+## Change History
 
-For each item / item version (item: part or document), the VEC data format specification must be able to express the complete change history. This addresses the following aspects
+The VEC shall allow the description of the complete change history of an item. This includes
 
-- Creation information
-   - The person (name, company and department) who created the item
-   - The creation date
-- Version / Version history information
-   - The version index of each item version
-   - The direct predecessor item versions (by item number and item version) regarding the two agreed item version types “Derivation” and “Sequence”
-- Change information
-   - The one or more change descriptions each specifying one or more of the following aspects
-      - The description of an actual change in comparison to the direct predecessor-version(s) in an informal way
-      - A certain label (relevant for drawings)
-      - The change date
-      - The responsible designer
-      - The related change order
-      - The related change requests
-      - The approver of the change
+- the creation of the item, with the person (name, company and department) and the date,
+- the versions of the item and their direct predecessors (by item number and version), distinguished by the type of the relationship ("derivation" or "sequence"),
+- the changes in comparison to the direct predecessors, with an informal description, a label (relevant for drawings), the date, the responsible designer, the approver, the related change requests and the related change order.
 
-Note: The VEC data format specification must have a concept to express change history information as specified completely in separate which means without any further technical details.
+It shall be possible to exchange the change history separately, without any further technical details.
+
+*Use cases: [UC1.2]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc12-exchange-of-components-data-part-master-data-with-focus-on-meta-data" >}}), [UC4.3]({{< relref "/specifications/vec/recommendation/use-cases/uc4-exchange-of-wiring-harness-data#uc43-exchange-of-complete-150-wiring-harness-data" >}})*
 
 ## Conformance with Requirements
 
-The VEC data format specification must have a concept to express conformity (or non-conformity) of parts with certain requirements or specifications. There are various use cases where parts / components are qualified against specific requirements or specifications (e.g. type-examinations, suitability for certain areas of application or manufacturing methods). The result is an explicit statement about the conformity (or non-conformity) of the component.
+The VEC shall allow an explicit statement about the conformity or non-conformity of a part with certain requirements or specifications.
+
+Examples:
+
+- Type examinations
+- Suitability for certain areas of application or manufacturing methods
+
+*Use cases: [UC1.1]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc11-exchange-of-components-data-part-master-data-with-focus-on-their-technical-features" >}})*
 
 ## External References
 
-For each part the VEC must be able to specify a document reference (by referring document number and version). Normally, such references can be resolved over a period of several years (which is better than a combination of a file path and file name).
+The VEC shall allow references from a part to documents by document number and version. Such references can normally be resolved over a period of several years, in contrast to a file path and file name.
 
-In addition, for selective content/elements the VEC must be able to explicitly refer to external files. This can be helpful e.g. for files containing graphically represented installation instructions.
+In addition, it shall be possible to refer explicitly from selected elements to external files, e.g. to files with graphical installation instructions.
 
-## VEC file-spanning correlations
+*Use cases: all*
 
-The VEC data format specification must have a transparent concept that makes it easy for analysing tools to unambiguously calculate correlations between one VEC file (received at a time A) and another VEC file (received at a different time B). Thereby, the following types of correlation are required to be recognisable:
+## Correlation of VEC Files
 
-- No correlation
-- Extension of information
-- Changes
+The VEC shall provide a transparent concept that allows a system to determine unambiguously how the contents of two VEC files, received at different times, are correlated. It shall be possible to recognise
+
+- no correlation,
+- an extension of information,
+- changes.
+
+*Use cases: all*
 
 ## Baselines
 
-The VEC data format specification must have a concept to group versioned elements (parts & documents) to a valid baseline.
+The VEC shall provide a concept to group versioned items to a valid baseline.
+
+*Use cases: all*

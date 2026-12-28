@@ -22,7 +22,7 @@ Examples:
 - Mechanical and geometrical properties, e.g. the minimum bend radius of a wire or the pull-out force of a terminal
 - Materials, e.g. of an insulation
 
-These properties are in addition to the general part information, see [Part descriptions]({{< relref "/specifications/vec/recommendation/requirements/physical-harness#part-descriptions" >}}) and [Requirements in the PDM context]({{< relref "/specifications/vec/recommendation/requirements/pdm" >}}).
+These properties are in addition to the general part information, see [Part Descriptions]({{< relref "/specifications/vec/recommendation/requirements/physical-harness#part-descriptions" >}}) and [PDM Information]({{< relref "/specifications/vec/recommendation/requirements/pdm" >}}).
 
 *Use cases: [UC1.1]({{< relref "/specifications/vec/recommendation/use-cases/uc1-exchange-of-components-data-part-master-data#uc11-exchange-of-components-data-part-master-data-with-focus-on-their-technical-features" >}})*
 
