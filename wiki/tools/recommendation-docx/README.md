@@ -49,6 +49,9 @@ recommendation/
 
 Conventions:
 
+- **Content**: an edition applies to a complete major version of the VEC (V2.0: VEC 2.x). Text
+  that a minor version of the model could invalidate does not belong in the recommendation, but
+  in the model documentation or the Implementation Guidelines.
 - **Order** = the menu `vec-recommendation` (weights), the same as the sidebar and the
   printable version. File and directory names are stable slugs without chapter numbers, so
   that URLs do not change when chapters are reordered.
