@@ -40,8 +40,10 @@ The VEC shall allow the description of the data that is required to select termi
 
 - the compatibility of a cavity with terminals, cavity plugs and wires,
 - the compatibility of a terminal with wires, regarding core and insulation,
-- the compatibility of a combination of parts, e.g. of a cavity seal with a cavity, a terminal and a wire,
-- the properties of a part that are relevant for the selection, e.g. the materials of a terminal, the suited contacting method or the suitability for multi crimps.
+- the compatibility of a cavity seal in dependency of the cavity, the terminal and the wire,
+- the materials of a terminal (basic material, plating of the terminal reception and of the wire reception),
+- the suitability of a terminal for multi crimps,
+- the suited contacting method, e.g. crimping or welding.
 
 It shall be possible to define compatibility explicitly, for individual parts or for groups of parts, as well as implicitly by the values of type specific properties.
 
