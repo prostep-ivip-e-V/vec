@@ -33,6 +33,11 @@ links:
 cascade:
   specification: VEC
   documentType: Recommendation
+  # Page footer: terms of the recommendation instead of the CC license of the ECAD-WIKI
+  copyright:
+    notice: "© prostep ivip Association / VDA. All rights reserved. This VDA/PSI Recommendation may be duplicated and distributed unchanged. It is not permitted to change or edit it."
+    license:
+      type: none
 
 menu:
   vec-recommendation:
@@ -84,5 +89,3 @@ It will focus on the overall picture, the use cases, the requirements and the co
 It will no longer contain the model description and the guidelines: both are updated more
 frequently than the recommendation and are published separately in the ECAD-WIKI. When Version 2.0
 is published, it will replace the text in this section.
-
-*© prostep ivip Association / VDA*
