@@ -1,5 +1,5 @@
 ---
-title: "Requirements on the VEC"
+title: "Requirements"
 type: specs
 menu: {vec-recommendation: {identifier: requirements, weight: 700}}
 weight: 700

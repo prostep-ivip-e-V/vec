@@ -36,13 +36,15 @@ the document is opened.
 recommendation/
   _index.md                  landing page in the wiki (not exported); `document`: version,
                              status, date for title page and footer
-  general/_index.md          chapter (h1) with sub pages; text before the first sub page
-  general/preamble.md        sub chapter (h2); ## inside the page become h3
-  …
-  use-cases/uc1-….md
-  requirements/variance.md
-  general-guidelines/…
-  glossary.md                chapter without sub pages; numbered: false
+  scope.md                   chapter (h1) without sub pages; ## inside the page become h2
+  publication-set.md, terms.md, background.md
+  use-cases/_index.md        chapter with sub pages; text before the first sub page
+  use-cases/uc1-….md         sub chapter (h2); ## inside the page become h3
+  principles/…
+  requirements/…
+  model-overview.md          normative: false
+  conformance.md
+  annex-mapping.md           annex: true
 ```
 
 Conventions:
