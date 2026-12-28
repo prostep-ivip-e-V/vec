@@ -1,5 +1,5 @@
 ---
-title: "Exemplary business use cases"
+title: "Use Cases"
 type: specs
 menu: {vec-recommendation: {identifier: use-cases, weight: 500}}
 weight: 500
