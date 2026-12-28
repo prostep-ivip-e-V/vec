@@ -9,6 +9,7 @@ This Recommendation specifies the Vehicle Electric Container (VEC), an informati
 
 - the use cases and the requirements the VEC addresses,
 - the principles of the VEC product model,
+- the parts of the VEC publication and their status, see [The VEC Publication Set]({{< relref "/specifications/vec/recommendation/publication-set" >}}),
 - the conformance of VEC files.
 
 ## Objectives
