@@ -397,4 +397,4 @@ took precedence over another are not contained in the VEC (compare figure
 
 If a single source contains multiple definitions of the same signal, e.g. for
 different time periods or projects, see [Validity of Signal
-Definitions]({{< relref "../variant-management#validity-of-signal-definitions" >}}).
+Definitions]({{< relref "../../elog-layers/signals#validity-of-signal-definitions" >}}).
