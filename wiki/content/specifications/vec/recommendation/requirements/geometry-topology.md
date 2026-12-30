@@ -1,85 +1,100 @@
 ---
-title: "Additional requirements out of the geometry/topology perspective"
+title: "Topology and Geometry"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 50}}
-weight: 305
+weight: 705
 ---
 
 ## Topology
 
-The VEC data format specification must have a concept to describe topology. This concept must consider
+The VEC shall allow the description of the topology of a wiring harness by nodes (without coordinates) and directed segments between them, including properties of the segments such as length and cross section area.
 
-- Topology nodes (without coordinates)
-- Directed topology segments which are related to the topology nodes
-- Further data like segment length and segment cross section area
+The topology is the interrelating element between 2D and 3D views. It shall be possible to describe it stand-alone as well as in combination with placements and geometry views.
 
-The topology concept must be designed as the interrelating element between 2D and 3D views.
+*Use cases: [UC3.1]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc31-exchange-of-topology-and-relating-part-placement-information" >}})*
 
-The topology concept must enable a stand-alone description of topology information as well as a description in combination with relating part placement information and geometry views (2D and/or 3D).
+## Partitioning and Mapping of Topology
 
-## Partitioning and mapping of topology
+The VEC shall provide concepts
 
-The VEC data format specification must have a partitioning respectively grouping concept for topology.
+- to partition or group a topology,
+- to map or embed one topology into another, e.g. the topology of a part into the topology of the wiring harness that contains it,
+- to express that the topologies of several instances follow the same product definition, e.g. of a harness that is used in the left and the right rear door.
 
-Furthermore, the topology concept must have a mechanism to describe mappings respectively topology embeddings. This can be relevant e.g. for a part with an own topology specification being integrated into the topology of a wiring harness.
-
-A harness definition including topology might be used twice in the vehicle (e.g. left and right rear door). The topology concept must have a mechanism to express that the topology of both wiring harness instances obeys the same product definition.
+*Use cases: [UC3.1]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc31-exchange-of-topology-and-relating-part-placement-information" >}}), [UC5.1]({{< relref "/specifications/vec/recommendation/use-cases/uc5-integrated-vehicle-network#uc51-exchange-of-all-wiring-harnesses-of-a-vehicle-together" >}})*
 
 ## Placement
 
-The VEC data format specification must have a placement concept which allows the description where part instances or part usages (a kind of placeholder for a concrete part instance respectively a set of concrete part instances representing configuration dependent alternatives) are located on the topology. The placement concept must consider placements that are either defined by one or more reference points (e.g. for the placement of a cable channel) or a dedicated route (e.g. for the placement definition of a winding). In case of overlaps the required layering must be able to be specified.
+The VEC shall allow the description of the location of components on the topology. This applies to concrete components as well as to placeholders for components that are not yet defined or that represent configuration dependent alternatives.
+
+A placement is defined either by one or more reference points (e.g. of a cable channel) or by a route (e.g. of a taping). If placements overlap, it shall be possible to specify the layering.
+
+*Use cases: [UC3.1]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc31-exchange-of-topology-and-relating-part-placement-information" >}})*
 
 ## Hierarchical Structuring
 
-The VEC data format specification must have a concept which allows the definition of hierarchically structured segments. There are areas of application where the inner structure of a segment matters (e.g. some wires are taped together with another group of wires that are placed in a tube and around all of them a fixing is placed).
+The VEC shall allow the definition of hierarchically structured segments, for cases where the inner structure of a segment is relevant. For example, some wires are taped together with another group of wires in a tube, and a fixing is placed around all of them.
 
-## Topology zones
+*Use cases: [UC3.1]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc31-exchange-of-topology-and-relating-part-placement-information" >}})*
 
-The VEC data format specification must have a concept to assign topology nodes and segments to specific zones that can be associated with properties or requirements (e.g. hot or wet areas, crash zones). It is possible that segments are not completely in or out of zones.
+## Topology Zones
 
-## Dimensioning and tolerance specification
+The VEC shall allow the assignment of topology nodes and segments to zones with specific properties or requirements, e.g. hot areas, wet areas or crash zones. A segment can be partially inside a zone.
 
-The VEC data format specification must have a concept which allows explicit dimension definitions between in each case two dedicated locations on the topology (specifying the length of the centre line). For this, it must be possible to address the following elements as dimension anchor points:
+*Use cases: [UC3.1]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc31-exchange-of-topology-and-relating-part-placement-information" >}}), [UC5.2]({{< relref "/specifications/vec/recommendation/use-cases/uc5-integrated-vehicle-network#uc52-exchange-of-wiring-harness-data-together-with-its-different-geometrical-views-eg-3d-mounting-position-form-board" >}})*
 
-- Topology nodes
-- The reference points that are used for the placement specification of part instance or a part usage. This includes the start and end points of routes<br>(e.g. taping routes) as well.
+## Dimensions and Tolerances
 
-In case of dimensions between two anchor points which allow ambiguous route interpretations (because of two or more possible paths) the required path must be able to be specified.
+The VEC shall allow the definition of dimensions between two locations on the topology, measured along the centre line. The locations can be topology nodes or the reference points of a placement, including the start and end points of a route.
 
-Each dimension definition must offer the possibility to specify a nominal value as well as an upper and lower boundary as tolerance specification.
+If there is more than one path between the locations, it shall be possible to specify the relevant path. For each dimension, it shall be possible to specify a nominal value as well as an upper and a lower boundary as tolerance.
 
-## General requirements concerning geometry views
+*Use cases: [UC3.1]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc31-exchange-of-topology-and-relating-part-placement-information" >}}), [UC3.2]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc32-exchange-of-2d-harness-drawing-data" >}})*
 
-The VEC data format specification must have a geometry view concept. The same topology must be able to be described in several geometric views. This includes
+## Geometry Views
 
-- 3D views (which normally show the target-installation of the wiring harness)
-- 2D views (which normally present a dimensional drawing)
+The VEC shall allow the description of the same topology in several geometry views:
 
-The geometry view concept must allow each topology relevant view element to unambiguously relate to its corresponding topology counterpart element.
+- 3D views, which normally show the target installation of the wiring harness,
+- 2D views, which normally represent a dimensional drawing.
 
-Analogously for topology, the VEC geometry view concept must include a partitioning concept. This means the description of a geometry view must be able to be separated in several partitions. At the same time, it must be possible for each of these partitions to be referred by several geometry views. An example use case for the latter could be one 2D drawing for a right-hand-drive vehicle and another 2D drawing for a left-hand-drive car referring (which means sharing) the same partition for the elements that belong to the rear.
+Each view element that is relevant for the topology shall refer unambiguously to its counterpart in the topology.
 
-## 3D view
+It shall be possible to divide a geometry view into partitions and to use a partition in several geometry views. For example, the drawings for a left-hand and a right-hand drive vehicle share the partition for the rear.
 
-The VEC geometry view concept must enable the description of 3D views of wiring harnesses without further external documents (e.g. 3D-PDF). The following information must be able to be described:
+*Use cases: [UC3.2]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc32-exchange-of-2d-harness-drawing-data" >}}), [UC3.3]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc33-exchange-of-3d-wiring-harness-geometry-data" >}}), [UC5.2]({{< relref "/specifications/vec/recommendation/use-cases/uc5-integrated-vehicle-network#uc52-exchange-of-wiring-harness-data-together-with-its-different-geometrical-views-eg-3d-mounting-position-form-board" >}})*
 
-- 3D geometry nodes together with their 3D-coordinates (e.g. the coordinates addressing the target-installation of the wiring harness)
-- 3D geometry segments each referring their start- and end 3D geometry node, the tangent vectors at these nodes and the definition of the centre line (BSpline). Further details (segment length and cross section area) must be able to be unambiguously assigned in combination with a related topology description.
-- Position and orientation of part instances or part usages (connector housings, fixings, …). Note: As the required placement concept as specified in chapter [3.5.3]({{< relref "/specifications/vec/recommendation/requirements/geometry-topology#placement" >}}) is demanded to be based on the coordinates-less topology information it can only describe axial information which means placements in relation to the centre line. This means the placement concept will be neither capable to express radial orientation information of placed parts nor translations between bundle position point and the origin of the placed element.
+## 3D View
 
-## 2D view
+The VEC shall allow the description of 3D views without further external documents (e.g. 3D-PDF). This includes
 
-The VEC geometry view concept must enable the description of basic 2D views of wiring harnesses without further external documents (e.g. SVG). The following information must be able to be described:
+- nodes with their 3D coordinates,
+- segments with their start and end node, the tangent vectors at these nodes and the centre line (B-spline),
+- the position and orientation of components, including placeholders for components.
 
-- 2D geometry nodes together with their 2D-coordinates and optionally a sheet reference
-- 2D geometry segments each referring their start- and end 2D geometry node and giving a rough definition of the connecting line
-- Position and orientation of part instances or part usages representing view items
+It shall be possible to assign further details of a segment, such as length and cross section area, unambiguously by the related topology.
 
-## Extra requirements addressing variance information
+The position and orientation in the 3D view supplement the [Placement]({{< relref "/specifications/vec/recommendation/requirements/geometry-topology#placement" >}}). The placement is based on the topology without coordinates and can only describe locations along the centre line. It can neither express the radial orientation of a component nor a translation between the bundle position point and the origin of the component.
 
-Out of the topology/geometry perspective, at least the following elements must be able to express variance dependency by referring to a certain variant configuration term
+*Use cases: [UC3.3]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc33-exchange-of-3d-wiring-harness-geometry-data" >}})*
 
-- Topology and geometry nodes and segments
-- Part instances and part usages
-- Placement and dimension specifications
-- In case of a geometry view divided into partitions each of those partitions
+## 2D View
+
+The VEC shall allow the description of basic 2D views without further external documents (e.g. SVG). This includes
+
+- nodes with their 2D coordinates and, optionally, a reference to a sheet,
+- segments with their start and end node and a rough definition of the connecting line,
+- the position and orientation of view items that represent components, including placeholders for components.
+
+*Use cases: [UC3.2]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data#uc32-exchange-of-2d-harness-drawing-data" >}})*
+
+## Variance Information
+
+It shall be possible to assign variant configuration terms at least to the following elements, see [Variance Information]({{< relref "/specifications/vec/recommendation/requirements/variance" >}}):
+
+- nodes and segments of topology and geometry,
+- components, including placeholders for components,
+- placements and dimensions,
+- partitions of a geometry view.
+
+*Use cases: [UC3]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data" >}})*

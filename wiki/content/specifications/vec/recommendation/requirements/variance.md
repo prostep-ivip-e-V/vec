@@ -1,40 +1,41 @@
 ---
-title: "Requirements addressing variance information"
+title: "Variance Information"
 type: specs
 menu: {vec-recommendation: {parent: requirements, weight: 20}}
-weight: 302
+weight: 702
 ---
 
-A multi-variant system/product is often described by a set of variant-free (non-variant) building blocks and a set of rules that defines under which conditions these building blocks are contained in a manufactured product. Such a specification is often referred to as a 150%-definition, because it contains more features than any actually manufactured product. The VEC data format shall contain concepts to support this approach in an appropriate way.
+A multi-variant product is often described by a set of variant-free building blocks and a set of rules that define under which conditions these building blocks are contained in a manufactured product. Such a description is often referred to as a 150% definition, because it contains more features than any actually manufactured product. The VEC shall provide concepts to support this approach.
 
-To express 150%-definitions it is required to specify variant configuration terms on relevant configurable elements. The variant configuration terms express the conditions for a product configuration, under which the respective element exists. Depending on the process, this configuration mechanism can be attached to different design elements (e.g. connections in a system schematic, topology segments in a harness geometry definition or modules in a customer specific harness (KSK).
+The VEC shall support the definition of variant and non-variant elements:
 
-Variant configuration terms are based on a set of product properties/features with cross relations (e.g. mutual exclusion, dependency on each other).  Together they define the possible variety of the product. The VEC shall not restrict the amount, the naming nor the semantics of these properties/features and the cross relations. Examples for such properties/features are: the product model, the right- or left-hand-driving, the engine fuel type, the body style as well as different equipment features such as seat heating, air conditioning or driver assistance systems.
+- The content of a **non-variant element** is either completely or not at all contained in a manufactured product, e.g. a module of a customer specific harness or a connector. Non-variant elements can be part of variant elements.
+- The content of a **variant element** depends on a concrete product configuration. Normally, only a fraction of it is contained in a manufactured product, e.g. the description of a customer specific harness.
 
-The VEC data format specification shall support definition of variant and non-variant elements. Non-variant elements are characterized by the fact that their content is either completely or not at all contained in a manufactured product (e.g. a harness module in a customer specific harness, or an atomic component like a connector). Non-variant elements can in turn be part of variant elements. Variant elements are characterized by the fact that their content is dependent on a concrete product configuration and normally only a fraction of the content is contained in a manufactured product (e.g. the description of a customer specific harness).
+The requirements in this section apply to all areas of the VEC. The elements that shall be able to carry variance information are specified in the sections [Physical Harness]({{< relref "/specifications/vec/recommendation/requirements/physical-harness#variance-information" >}}), [Topology and Geometry]({{< relref "/specifications/vec/recommendation/requirements/geometry-topology#variance-information" >}}) and [Connectivity]({{< relref "/specifications/vec/recommendation/requirements/connectivity#variance-information" >}}).
 
-The following chapters specify some further general requirements concerning the expression of variance information. In addition, the subchapters of the physical harness, component description, topology/geometry, and connectivity perspectives specify
+*Use cases: [UC2]({{< relref "/specifications/vec/recommendation/use-cases/uc2-exchange-of-connectivity-data" >}}), [UC3]({{< relref "/specifications/vec/recommendation/use-cases/uc3-exchange-of-geometry-data" >}}), [UC4]({{< relref "/specifications/vec/recommendation/use-cases/uc4-exchange-of-wiring-harness-data" >}}), [UC5]({{< relref "/specifications/vec/recommendation/use-cases/uc5-integrated-vehicle-network" >}})*
 
-- For which concrete elements the VEC needs to be able to specify variant configuration terms.
-- How and for which elements the VEC needs to be able to express non-variant content respectively variant content.
+## Variant Configuration Terms
 
-## Variant configuration terms
+The VEC shall allow the assignment of variant configuration terms to configurable elements. A variant configuration term expresses the conditions for a product configuration under which the element exists. Depending on the process, different design elements are configurable, e.g. connections in a system schematic, topology segments in a harness geometry or modules in a customer specific harness.
 
-It is required that the VEC data format specification has a unified concept for the assignment of variant configuration terms. Elements for which the appearance in a configuration is dependent on the same motivation shall be able to refer the same variant configuration term instance.
+The concept shall be the same for all configurable elements. Elements that exist for the same reason shall be able to refer to the same variant configuration term.
 
-The VEC data format specification is required to offer two alternative ways for the expression of a variant configuration term which are equivalent out of the standardisation perspective.
+There shall be two alternative ways to express a variant configuration term. They are equivalent from the perspective of this Recommendation:
 
-- Expression as a character string that meets a standardised syntax that is either directly defined by the VEC data format specification or by related documents.
-- Expression as a character string without any limitations by the VEC data format specification.
+- as a character string with a standardised syntax, defined by the VEC or by a related document,
+- as a character string without any limitations by the VEC.
 
-## Inheritance of variant configuration terms
+## Inheritance of Variant Configuration Terms
 
-The VEC data format specification must have a concept to define variant configuration terms that are in common for a set of elements and that are extendable for specific elements. E.g. all elements in a system schematic share a common base variant configuration term. However, some elements can have more restrictive variant configuration terms.
+The VEC shall allow the definition of variant configuration terms that are common for a set of elements and that can be extended for individual elements. For example, all elements of a system schematic share a base term, and some of them have more restrictive terms.
 
 ## Vocabulary of variant configuration terms
 
-The VEC data format specification must have a concept that allows the separate / independent definition of the vocabulary (the set of valid literals) that is used for the specification of variant configuration terms. This concept must be free of constraints concerning the number of identifiers as well as the naming of the identifiers. Furthermore, the concept is required to allow the specification of the complete vocabulary or alternatively a selected fraction.
+Variant configuration terms are based on a set of product features and their relations, e.g. dependency or mutual exclusion. Examples of such features are the product model, left-hand or right-hand drive, the body style or equipment such as seat heating. The VEC shall not restrict the number, the naming or the semantics of the features and their relations. It does not standardise the vocabulary.
 
-Note: The VEC data format specification is not wanted to standardise the vocabulary itself respectively any identifiers.
+The VEC shall allow the definition of the vocabulary separately from its use, either completely or as a selected fraction. The vocabulary includes
 
-The concept for the specification of the vocabulary must allow the definition of identifiers for elementary elements as well as identifiers for grouping elements. Some examples for elementary elements are: “LL” (left-hand drive vehicle), “CAB” (cabriolet) and “ESC” (electronic stability control). Grouping elements must be able to refer various elementary elements. Thereby, the grouping type must be able to be defined. Some examples for an aggregating grouping are: “series” (definition of the properties/features that are included in the standard configuration) and “winter” (a certain equipment package). An example for an exclusive grouping is the vehicle driving type which can be either right-hand driving or left-hand driving.
+- elementary identifiers, e.g. "LL" (left-hand drive vehicle) or "CAB" (cabriolet),
+- grouping identifiers that refer to elementary identifiers. It shall be possible to define the type of the grouping, e.g. aggregating (an equipment package "winter") or exclusive (left-hand or right-hand drive).
