@@ -28,6 +28,9 @@ history:
   - date: 2026-10-09
     description: "Links to harness description and vehicle network in the product definition"
     ghIssue: "1190"
+  - date: 2026-12-30
+    description: "Reference to the validity of signal definitions"
+    ghIssue: "1278"
 
 classes:
   - VecContent
@@ -348,6 +351,8 @@ centrally distributed informations are:
 
 #### Extension of Master Data Definitions
 
+{{< gh-review "1278" >}}
+
 {{< figure src="master-data-extension.svg" class="float-right" title="Master Data Extension" numbered="true" lightbox="true" width="400">}}
 
 A VEC that requires master data definitions of a specific type (e.g. signals,
@@ -388,4 +393,8 @@ context). In the data exchange use of the VEC, the elements from the different
 sources are explicitly referenced. So at any time it is unambiguously defined
 which elements have been used / selected, even though the rules why an element
 took precedence over another are not contained in the VEC (compare figure
-[Master Data Extension]({{< relref "#figure-master-data-extension">}}))
+[Master Data Extension]({{< relref "#figure-master-data-extension">}})).
+
+If a single source contains multiple definitions of the same signal, e.g. for
+different time periods or projects, see [Validity of Signal
+Definitions]({{< relref "../../elog-layers/signals#validity-of-signal-definitions" >}}).

@@ -6,7 +6,7 @@ toc: true
 authors: [ "becker"]
 categories: []
 date: 2025-02-13
-lastmod: 2026-12-09T12:00:00+01:00
+lastmod: 2026-12-30T12:00:00+01:00
 draft: false
 review: true
 
@@ -153,6 +153,9 @@ history:
     description: "Open topics completed (wiring groups, modular slots); last work-in-progress marker removed."
   - date: 2026-12-09T00:00:00Z
     description: "Bill of material: occurrences outside of modules decided (own control information vs. engineering error)."
+  - date: 2026-12-30T00:00:00Z
+    description: "Connectivity: signal catalogues with multiple definitions of a signal."
+    ghIssue: "1278"
 
 links:
   - icon_pack: fas
@@ -1788,6 +1791,8 @@ A {{<kbl-class Harness_configuration>}} can carry a `Logistic_control_informatio
 
 ### Connectivity
 
+{{< gh-review "1278" >}}
+
 In the KBL, the electrical connectivity of the harness is defined by two concepts:
 
 - A {{<kbl-class Connection>}} defines which wire (or core) connects which points of the harness. It references the wire occurrence (`Wire`) and has two or more {{<kbl-class Extremity>}}s, each of which references a {{<kbl-class Contact_point>}}. The connection can carry a signal (`Signal_name`).
@@ -1864,7 +1869,7 @@ The following example shows a connection of the example file, the wire of which 
 
 A VEC {{<vec-class ContactPoint>}} represents exactly one contacting variant: all participants exist together in a harness or none of them. The KBL does not have this restriction. If the wires at a KBL contact point belong to different modules (a 150% splice), the contact point must be split (see [Splices]({{<relref "../../component-types/splices">}})): into one {{<vec-class ContactPoint>}} per contacting variant, if the variants are known, or otherwise into one {{<vec-class ContactPoint>}} per {{<vec-class WireEnd>}}. Since the KBL only provides the module membership of the wires and not the valid combinations, the second case is the usual one for a KBL file.
 
-**Signals.** The `Signal_name` of a KBL {{<kbl-class Connection>}} becomes a {{<vec-class Signal>}} in a {{<vec-class SignalSpecification>}}, which is referenced by the {{<vec-class WireElementReference>}} of the wire. Connections with the same signal name reference the same {{<vec-class Signal>}}. The `Signal_type` and `Nominal_voltage` of the connection correspond to the `SignalType` and `NominalVoltage` of the {{<vec-class Signal>}}. The KBL values are free strings, whereas the VEC attributes are enumerations (e.g. `Information`, `Energy`, `Ground` and `12V`, `48V`, `HV`), so a value mapping is required. The {{<vec-class SignalSpecification>}} can be contained in the harness description. If the signals are managed as a catalogue of their own, a document with `DocumentType=MasterDataDefinition` is used (see [Master Data Definition]({{<relref "../../key-concepts/general-structure#master-data-definition">}})).
+**Signals.** The `Signal_name` of a KBL {{<kbl-class Connection>}} becomes a {{<vec-class Signal>}} in a {{<vec-class SignalSpecification>}}, which is referenced by the {{<vec-class WireElementReference>}} of the wire. Connections with the same signal name reference the same {{<vec-class Signal>}}. The `Signal_type` and `Nominal_voltage` of the connection correspond to the `SignalType` and `NominalVoltage` of the {{<vec-class Signal>}}. The KBL values are free strings, whereas the VEC attributes are enumerations (e.g. `Information`, `Energy`, `Ground` and `12V`, `48V`, `HV`), so a value mapping is required. The {{<vec-class SignalSpecification>}} can be contained in the harness description. If the signals are managed as a catalogue of their own, a document with `DocumentType=MasterDataDefinition` is used (see [Master Data Definition]({{<relref "../../key-concepts/general-structure#master-data-definition">}})). Such a catalogue can contain multiple {{<vec-class Signal>}}s with the same `SignalName`, e.g. for different time periods. In this case, the `Signal_name` alone does not identify the {{<vec-class Signal>}}, and the definition against which the wire was designed has to be determined in the conversion (see [Validity of Signal Definitions]({{<relref "../../elog-layers/signals#validity-of-signal-definitions">}})).
 
 {{% callout note %}}
 The reference implementation creates a separate document with the custom document type `SignalList` and a placeholder identity for the signals, and converts only the signal names.
